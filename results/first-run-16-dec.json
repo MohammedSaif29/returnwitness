@@ -1,0 +1,427 @@
+{
+  "at": "2026-12-16T19:13:02",
+  "model": "openai/gpt-oss-120b",
+  "memory_off": {
+    "status_right": 8,
+    "cause_right": 6,
+    "out_of": 10,
+    "missed": [
+      "U-01",
+      "U-06"
+    ]
+  },
+  "memory_on": {
+    "status_right": 7,
+    "cause_right": 7,
+    "out_of": 10,
+    "missed": [
+      "U-03",
+      "U-06",
+      "U-10"
+    ]
+  },
+  "answers_given": {
+    "memory_off": {
+      "U-01": {
+        "status": "suspicious",
+        "cause": "customer",
+        "why": "The hub weight is 205 g lighter than the packed weight, indicating parts were removed after packing.",
+        "evidence_used": [
+          "packed_weight:Table 3",
+          "hub_weight:Hub 7",
+          "seal",
+          "serial"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "U-02": {
+        "status": "genuine",
+        "cause": "scale_error",
+        "why": "Hub weight is 195 g lighter than the packed weight, indicating a measurement error.",
+        "evidence_used": [
+          "packed_weight:Table 1",
+          "hub_weight:Hub 7"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "U-03": {
+        "status": "suspicious",
+        "cause": "customer",
+        "why": "The hub weight is 209 g lighter than the packed weight and the missing charger, cable and case explain the loss; the seal and serial are unchanged.",
+        "evidence_used": [
+          "packed_weight:Table 1",
+          "hub_weight:Hub 7",
+          "inspection"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "U-04": {
+        "status": "suspicious",
+        "cause": "customer",
+        "why": "Serial number differs and weight is 198 g lighter, indicating the item was swapped before pickup.",
+        "evidence_used": [
+          "packed_weight:Table 3",
+          "hub_weight:Hub 7",
+          "seal",
+          "serial"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "U-05": {
+        "status": "genuine",
+        "cause": "none",
+        "why": "The phone was packed and returned without a charger, matching the recorded weights and serial.",
+        "evidence_used": [
+          "packed_weight:Table 2",
+          "hub_weight:Hub 9",
+          "seal",
+          "serial",
+          "inspection"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "U-06": {
+        "status": "genuine",
+        "cause": "warehouse",
+        "why": "The charger was missing before pickup, indicated by the weight loss and confirmed by the warehouse inspection.",
+        "evidence_used": [
+          "packed_weight:Table 2",
+          "hub_weight:Hub 9",
+          "seal",
+          "inspection"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "U-07": {
+        "status": "genuine",
+        "cause": "courier",
+        "why": "Seal was different at hub and weight was 159 g lighter, indicating the parcel was opened and items removed after pickup.",
+        "evidence_used": [
+          "hub_weight:Hub 3",
+          "seal",
+          "inspection"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "U-08": {
+        "status": "suspicious",
+        "cause": "customer",
+        "why": "Serial number differs and back cover shade differs, indicating the customer returned a different item.",
+        "evidence_used": [
+          "serial",
+          "inspection"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "U-09": {
+        "status": "genuine",
+        "cause": "scale_error",
+        "why": "The 1 g weight difference is within typical measurement variance, indicating a scale error.",
+        "evidence_used": [
+          "packed_weight:Table 2",
+          "hub_weight:Hub 9"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "U-10": {
+        "status": "unclear",
+        "cause": "unknown",
+        "why": "No weight, seal, or serial evidence is available to determine responsibility.",
+        "evidence_used": [],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      }
+    },
+    "memory_on": {
+      "U-01": {
+        "status": "genuine",
+        "cause": "scale_error",
+        "why": "Weight dropped 205 g despite unchanged seal and serial; hub scale likely mis‑recorded during power surge.",
+        "evidence_used": [
+          "packed_weight:Table 3",
+          "hub_weight:Hub 7",
+          "seal"
+        ],
+        "proof": [
+          {
+            "text": "Printer and lights at Hub 7 restarted due to power surge. | When: 2026-12-03 | Where: Hub 7",
+            "date": "2026-12-02T18:30:00.010000+00:00",
+            "doc_id": "N-11",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          }
+        ],
+        "model": "openai/gpt-oss-120b"
+      },
+      "U-02": {
+        "status": "genuine",
+        "cause": "scale_error",
+        "why": "Packed weight matches product specs, seal unchanged and serial correct, but hub weight is far lighter, likely due to a faulty scale during the power surge.",
+        "evidence_used": [
+          "packed_weight:Table 1",
+          "hub_weight:Hub 7",
+          "seal",
+          "serial"
+        ],
+        "proof": [
+          {
+            "text": "Hub 7 weighing scale replaced. | When: 2026-12-16 | Where: Hub 7 | Involving: Maintenance",
+            "date": "2026-12-16T12:30:00+00:00",
+            "doc_id": "L-01",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          },
+          {
+            "text": "Printer and lights at Hub 7 restarted due to power surge. | When: 2026-12-03 | Where: Hub 7",
+            "date": "2026-12-02T18:30:00.010000+00:00",
+            "doc_id": "N-11",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          },
+          {
+            "text": "Power cut occurred at Hub 7, followed by a power surge. | When: 2026-12-02 | Where: Hub 7 | Involving: Hub 7 manager",
+            "date": "2026-12-02T12:30:00+00:00",
+            "doc_id": "N-11",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          }
+        ],
+        "model": "openai/gpt-oss-120b"
+      },
+      "U-03": {
+        "status": "genuine",
+        "cause": "warehouse",
+        "why": "The sealed parcel kept the original serial, but the hub weight was 209 g lighter and the warehouse check confirmed the charger was missing, indicating a packing omission.",
+        "evidence_used": [
+          "packed_weight:Table 1",
+          "hub_weight:Hub 7",
+          "inspection"
+        ],
+        "proof": [
+          {
+            "text": "Return R-111 (Veltro A14 5G phone) was determined to be genuine, with the cause identified as a warehouse error. | When: 2026-11-28 | Where: Hub 7, Table 2, Van 6 | Packed weight analysis confirmed the charger was omitted at Table 2.",
+            "date": "2026-11-28T11:27:00+00:00",
+            "doc_id": "R-111-outcome",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          },
+          {
+            "text": "Hub 7 weighing scale replaced. | When: 2026-12-16 | Where: Hub 7 | Involving: Maintenance",
+            "date": "2026-12-16T12:30:00+00:00",
+            "doc_id": "L-01",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          }
+        ],
+        "model": "openai/gpt-oss-120b"
+      },
+      "U-04": {
+        "status": "suspicious",
+        "cause": "customer",
+        "why": "Serial number differs after return while seal stayed intact, indicating the customer swapped the item before pickup; weight mismatch is due to a hub scale error.",
+        "evidence_used": [
+          "seal",
+          "serial",
+          "packed_weight:Table 3",
+          "hub_weight:Hub 7"
+        ],
+        "proof": [
+          {
+            "text": "Warehouse inspection on 2026-12-10 revealed the returned phone has a different back cover shade and a non-matching serial number.",
+            "date": "2026-12-09T18:30:00.050000+00:00",
+            "doc_id": null,
+            "kind": "belief",
+            "supported_by": 1,
+            "sources": [
+              "R-120-decision-1"
+            ]
+          }
+        ],
+        "model": "openai/gpt-oss-120b"
+      },
+      "U-05": {
+        "status": "genuine",
+        "cause": "warehouse",
+        "why": "The charger was omitted during packing, as shown by the weight difference and warehouse inspection.",
+        "evidence_used": [
+          "packed_weight:Table 2",
+          "hub_weight:Hub 9",
+          "seal",
+          "inspection"
+        ],
+        "proof": [
+          {
+            "text": "Return R-111 (Veltro A14 5G phone) was determined to be genuine, with the cause identified as a warehouse error. | When: 2026-11-28 | Where: Hub 7, Table 2, Van 6 | Packed weight analysis confirmed the charger was omitted at Table 2.",
+            "date": "2026-11-28T11:27:00+00:00",
+            "doc_id": "R-111-outcome",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          },
+          {
+            "text": "Return R-110 (Veltro A14 5G phone) was determined to be genuine, with the cause identified as a warehouse error. | When: 2026-11-28 | Where: Hub 9 | The box was 82 g light when it left Table 2, confirming the charger was never packed.",
+            "date": "2026-11-28T11:20:00+00:00",
+            "doc_id": "R-110-outcome",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          },
+          {
+            "text": "Warehouse check on 27 Nov 2026 confirmed the phone is present, the serial number matches, and the charger is missing. (2026-11-26 18:29: Warehouse check on 2026-11-26 confirmed phone present, serial number matches, but charger is missing.)",
+            "date": "2026-11-25T18:30:00.040000+00:00",
+            "doc_id": null,
+            "kind": "belief",
+            "supported_by": 2,
+            "sources": [
+              "R-113-decision-1",
+              "R-114-decision-1"
+            ]
+          }
+        ],
+        "model": "openai/gpt-oss-120b"
+      },
+      "U-06": {
+        "status": "genuine",
+        "cause": "warehouse",
+        "why": "The parcel was 84 g lighter at the hub, matching the missing charger; seal stayed intact and serial matches, indicating no tampering.",
+        "evidence_used": [
+          "packed_weight:Table 2",
+          "hub_weight:Hub 9",
+          "seal",
+          "inspection"
+        ],
+        "proof": [
+          {
+            "text": "Return R-114 for a Veltro A14 5G phone was determined to be genuine, with the cause identified as a warehouse issue. | When: 2026-11-29 | Where: Hub 9, Table 2, Van 8 | Refund paid in full.",
+            "date": "2026-11-28T18:30:00+00:00",
+            "doc_id": "R-114-outcome",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          },
+          {
+            "text": "Return R-111 (Veltro A14 5G phone) was determined to be genuine, with the cause identified as a warehouse error. | When: 2026-11-28 | Where: Hub 7, Table 2, Van 6 | Packed weight analysis confirmed the charger was omitted at Table 2.",
+            "date": "2026-11-28T11:27:00+00:00",
+            "doc_id": "R-111-outcome",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          },
+          {
+            "text": "Return R-110 (Veltro A14 5G phone) was determined to be genuine, with the cause identified as a warehouse error. | When: 2026-11-28 | Where: Hub 9 | The box was 82 g light when it left Table 2, confirming the charger was never packed.",
+            "date": "2026-11-28T11:20:00+00:00",
+            "doc_id": "R-110-outcome",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          },
+          {
+            "text": "Final result for return R-113 (Veltro A14 5G phone) is genuine, caused by warehouse error. | When: 2026-11-28 | Where: Hub 3, Table 2, Van 12 | Charger was sent to customer with an apology.",
+            "date": "2026-11-27T18:30:00+00:00",
+            "doc_id": "R-113-outcome",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          }
+        ],
+        "model": "openai/gpt-oss-120b"
+      },
+      "U-07": {
+        "status": "genuine",
+        "cause": "courier",
+        "why": "Seal changed between pickup and hub and hub weight is 159 g lighter, matching missing adapter and cover; scale was verified correct.",
+        "evidence_used": [
+          "hub_weight:Hub 3",
+          "seal",
+          "inspection"
+        ],
+        "proof": [
+          {
+            "text": "Hub 3 scale checked with test weights and found correct to within 2 g. | When: 2026-11-25 | Where: Hub 3 | Involving: Maintenance",
+            "date": "2026-11-25T05:50:00+00:00",
+            "doc_id": "N-08",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          },
+          {
+            "text": "Return R-102 (Veltro Tab 8 tablet) was determined to be genuine, with the damage caused by the courier. | When: 2026-11-18 | Where: Hub 3 | Seal was changed between pickup and hub.",
+            "date": "2026-11-17T18:30:00+00:00",
+            "doc_id": "R-102-outcome",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          },
+          {
+            "text": "Return R-105 for Veltro A14 5G phone was determined to be genuine, with the cause identified as courier damage. | When: 2026-11-20 | Where: Hub 3, Table 3, Van 12 | Courier accepted the claim.",
+            "date": "2026-11-20T10:45:00+00:00",
+            "doc_id": "R-105-outcome",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          }
+        ],
+        "model": "openai/gpt-oss-120b"
+      },
+      "U-08": {
+        "status": "suspicious",
+        "cause": "customer",
+        "why": "Serial number and back cover differ from shipped item, indicating the customer swapped the phone before the courier sealed it.",
+        "evidence_used": [
+          "serial",
+          "inspection"
+        ],
+        "proof": [
+          {
+            "text": "Warehouse inspection on 2026-12-10 revealed the returned phone has a different back cover shade and a non-matching serial number. | When: 2026-12-10",
+            "date": "2026-12-09T18:30:00.050000+00:00",
+            "doc_id": "R-120-decision-1",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          }
+        ],
+        "model": "openai/gpt-oss-120b"
+      },
+      "U-09": {
+        "status": "genuine",
+        "cause": "none",
+        "why": "Weight difference is only 1 g and seal and serial match; warehouse inspection found item unused.",
+        "evidence_used": [
+          "packed_weight:Table 2",
+          "hub_weight:Hub 9",
+          "seal",
+          "serial",
+          "inspection"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "U-10": {
+        "status": "genuine",
+        "cause": "none",
+        "why": "Packed weight matches expected weight and no seal or serial issues were recorded.",
+        "evidence_used": [
+          "packed_weight:Table 3"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      }
+    }
+  }
+}

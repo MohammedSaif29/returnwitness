@@ -1,0 +1,392 @@
+[
+  {
+    "case_id": "U-01",
+    "order_id": "NS-27513",
+    "customer": "Pranav Desai",
+    "area": "Uppal",
+    "product": "Kiva hair dryer",
+    "sku": "KDRY",
+    "standard_weight_g": 620,
+    "customer_reason": "Switch is loose.",
+    "journey": {
+      "packed": {
+        "at": "2026-11-30T11:21:00+05:30",
+        "table": "Table 3",
+        "weight_g": 620
+      },
+      "delivered": {
+        "at": "2026-12-02T16:21:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-09T13:30:00+05:30",
+        "van": "Van 6",
+        "seal_no": "S79771",
+        "note": "Sealed, customer packed it properly."
+      },
+      "hub": {
+        "at": "2026-12-09T18:30:00+05:30",
+        "name": "Hub 7",
+        "weight_g": 415,
+        "seal_no": "S79771"
+      },
+      "warehouse": {
+        "at": "2026-12-10T14:27:00+05:30",
+        "serial_shipped": "KDRY-467419",
+        "serial_received": "KDRY-467419",
+        "inspection_note": "Dryer present, serial matches, loose switch confirmed. Nozzle not checked."
+      }
+    }
+  },
+  {
+    "case_id": "U-02",
+    "order_id": "NS-27526",
+    "customer": "Shalini Gupta",
+    "area": "Nagole",
+    "product": "Veltro Tab 8 tablet",
+    "sku": "VTB8",
+    "standard_weight_g": 690,
+    "customer_reason": "Screen flickers.",
+    "journey": {
+      "packed": {
+        "at": "2026-12-05T11:22:00+05:30",
+        "table": "Table 1",
+        "weight_g": 692
+      },
+      "delivered": {
+        "at": "2026-12-07T16:22:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-14T13:15:00+05:30",
+        "van": "Van 6",
+        "seal_no": "S84042",
+        "note": "Box full, sealed."
+      },
+      "hub": {
+        "at": "2026-12-14T18:15:00+05:30",
+        "name": "Hub 7",
+        "weight_g": 497,
+        "seal_no": "S84042"
+      },
+      "warehouse": {
+        "at": "2026-12-15T14:34:00+05:30",
+        "serial_shipped": "VTB8-475338",
+        "serial_received": "VTB8-475338",
+        "inspection_note": "Tablet present and serial matches. Flicker confirmed. Did not list accessories."
+      }
+    }
+  },
+  {
+    "case_id": "U-03",
+    "order_id": "NS-27539",
+    "customer": "Manish Tandon",
+    "area": "LB Nagar",
+    "product": "Veltro A14 5G phone",
+    "sku": "VA14",
+    "standard_weight_g": 480,
+    "customer_reason": "Do not like the phone.",
+    "journey": {
+      "packed": {
+        "at": "2026-12-08T11:23:00+05:30",
+        "table": "Table 1",
+        "weight_g": 480
+      },
+      "delivered": {
+        "at": "2026-12-10T16:23:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-17T09:20:00+05:30",
+        "van": "Van 6",
+        "seal_no": "S88313",
+        "note": "Sealed."
+      },
+      "hub": {
+        "at": "2026-12-17T14:20:00+05:30",
+        "name": "Hub 7",
+        "weight_g": 271,
+        "seal_no": "S88313"
+      },
+      "warehouse": {
+        "at": "2026-12-17T18:10:00+05:30",
+        "serial_shipped": "VA14-483257",
+        "serial_received": "VA14-483257",
+        "inspection_note": "Phone present, serial matches. Charger, cable and case are not in the box. Seal was not broken."
+      }
+    }
+  },
+  {
+    "case_id": "U-04",
+    "order_id": "NS-27552",
+    "customer": "Ishita Kapoor",
+    "area": "Uppal",
+    "product": "Veltro A14 5G phone",
+    "sku": "VA14",
+    "standard_weight_g": 480,
+    "customer_reason": "Too slow.",
+    "journey": {
+      "packed": {
+        "at": "2026-12-03T11:24:00+05:30",
+        "table": "Table 3",
+        "weight_g": 479
+      },
+      "delivered": {
+        "at": "2026-12-05T16:24:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-12T13:50:00+05:30",
+        "van": "Van 6",
+        "seal_no": "S92584",
+        "note": "Sealed."
+      },
+      "hub": {
+        "at": "2026-12-12T18:50:00+05:30",
+        "name": "Hub 7",
+        "weight_g": 281,
+        "seal_no": "S92584"
+      },
+      "warehouse": {
+        "at": "2026-12-13T14:48:00+05:30",
+        "serial_shipped": "VA14-491176",
+        "serial_received": "VA14-491176",
+        "inspection_note": "Serial is different from the one we shipped. Corner is dented."
+      }
+    }
+  },
+  {
+    "case_id": "U-05",
+    "order_id": "NS-27565",
+    "customer": "Padma Venkatesh",
+    "area": "Ameerpet",
+    "product": "Veltro A14 5G phone",
+    "sku": "VA14",
+    "standard_weight_g": 480,
+    "customer_reason": "There was no charger in my box. I was travelling so returning late.",
+    "journey": {
+      "packed": {
+        "at": "2026-11-18T11:25:00+05:30",
+        "table": "Table 2",
+        "weight_g": 398
+      },
+      "delivered": {
+        "at": "2026-11-20T16:25:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-10T12:15:00+05:30",
+        "van": "Van 8",
+        "seal_no": "S96855",
+        "note": "Customer says charger never came."
+      },
+      "hub": {
+        "at": "2026-12-10T17:15:00+05:30",
+        "name": "Hub 9",
+        "weight_g": 399,
+        "seal_no": "S96855"
+      },
+      "warehouse": {
+        "at": "2026-12-11T14:55:00+05:30",
+        "serial_shipped": "VA14-499095",
+        "serial_received": "VA14-499095",
+        "inspection_note": "Phone present, serial matches. No charger."
+      }
+    }
+  },
+  {
+    "case_id": "U-06",
+    "order_id": "NS-27578",
+    "customer": "Karthik Subramaniam",
+    "area": "Begumpet",
+    "product": "Veltro A14 5G phone",
+    "sku": "VA14",
+    "standard_weight_g": 480,
+    "customer_reason": "Charger was missing.",
+    "journey": {
+      "packed": {
+        "at": "2026-12-04T11:26:00+05:30",
+        "table": "Table 2",
+        "weight_g": 481
+      },
+      "delivered": {
+        "at": "2026-12-06T16:26:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-13T12:55:00+05:30",
+        "van": "Van 8",
+        "seal_no": "S11126",
+        "note": "Sealed."
+      },
+      "hub": {
+        "at": "2026-12-13T17:55:00+05:30",
+        "name": "Hub 9",
+        "weight_g": 397,
+        "seal_no": "S11126"
+      },
+      "warehouse": {
+        "at": "2026-12-14T14:02:00+05:30",
+        "serial_shipped": "VA14-507014",
+        "serial_received": "VA14-507014",
+        "inspection_note": "Phone present, serial matches. No charger. Seal was not broken."
+      }
+    }
+  },
+  {
+    "case_id": "U-07",
+    "order_id": "NS-27591",
+    "customer": "Zoya Ansari",
+    "area": "Kukatpally",
+    "product": "Veltro Tab 8 tablet",
+    "sku": "VTB8",
+    "standard_weight_g": 690,
+    "customer_reason": "Battery swells slightly.",
+    "journey": {
+      "packed": {
+        "at": "2026-12-07T11:27:00+05:30",
+        "table": "Table 3",
+        "weight_g": 690
+      },
+      "delivered": {
+        "at": "2026-12-09T16:27:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-16T14:20:00+05:30",
+        "van": "Van 5",
+        "seal_no": "S15397",
+        "note": "Tablet, adapter and cover checked with customer, then sealed."
+      },
+      "hub": {
+        "at": "2026-12-16T19:20:00+05:30",
+        "name": "Hub 3",
+        "weight_g": 531,
+        "seal_no": "S93631"
+      },
+      "warehouse": {
+        "at": "2026-12-17T14:09:00+05:30",
+        "serial_shipped": "VTB8-514933",
+        "serial_received": "VTB8-514933",
+        "inspection_note": "Tablet present, serial matches. Adapter and cover missing. Fresh tape over the old tape."
+      }
+    }
+  },
+  {
+    "case_id": "U-08",
+    "order_id": "NS-27604",
+    "customer": "Lokesh Yadav",
+    "area": "Nizampet",
+    "product": "Veltro A14 5G phone",
+    "sku": "VA14",
+    "standard_weight_g": 480,
+    "customer_reason": "Camera not good.",
+    "journey": {
+      "packed": {
+        "at": "2026-12-07T11:28:00+05:30",
+        "table": "Table 1",
+        "weight_g": 482
+      },
+      "delivered": {
+        "at": "2026-12-09T16:28:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-16T13:00:00+05:30",
+        "van": "Van 12",
+        "seal_no": "S19668",
+        "note": "Sealed."
+      },
+      "hub": {
+        "at": "2026-12-16T18:00:00+05:30",
+        "name": "Hub 3",
+        "weight_g": 480,
+        "seal_no": "S19668"
+      },
+      "warehouse": {
+        "at": "2026-12-17T14:16:00+05:30",
+        "serial_shipped": "VA14-522852",
+        "serial_received": "VA14-562903",
+        "inspection_note": "Back cover is a different shade. Serial does not match this order."
+      }
+    }
+  },
+  {
+    "case_id": "U-09",
+    "order_id": "NS-27617",
+    "customer": "Elizabeth Varghese",
+    "area": "Secunderabad",
+    "product": "Orbi S2 smartwatch",
+    "sku": "OSW2",
+    "standard_weight_g": 210,
+    "customer_reason": "Too small for my wrist.",
+    "journey": {
+      "packed": {
+        "at": "2026-12-07T11:29:00+05:30",
+        "table": "Table 2",
+        "weight_g": 209
+      },
+      "delivered": {
+        "at": "2026-12-09T16:29:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-16T12:10:00+05:30",
+        "van": "Van 8",
+        "seal_no": "S23939",
+        "note": "Sealed."
+      },
+      "hub": {
+        "at": "2026-12-16T17:10:00+05:30",
+        "name": "Hub 9",
+        "weight_g": 210,
+        "seal_no": "S23939"
+      },
+      "warehouse": {
+        "at": "2026-12-17T14:23:00+05:30",
+        "serial_shipped": "OSW2-530771",
+        "serial_received": "OSW2-530771",
+        "inspection_note": "Unused, all parts present."
+      }
+    }
+  },
+  {
+    "case_id": "U-10",
+    "order_id": "NS-27630",
+    "customer": "Farooq Ahmed",
+    "area": "Bachupally",
+    "product": "Nuvo 20000 mAh power bank",
+    "sku": "NPB2",
+    "standard_weight_g": 460,
+    "customer_reason": "Not charging my laptop.",
+    "journey": {
+      "packed": {
+        "at": "2026-12-07T11:30:00+05:30",
+        "table": "Table 3",
+        "weight_g": 461
+      },
+      "delivered": {
+        "at": "2026-12-09T16:30:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-16T15:05:00+05:30",
+        "van": "Van 4",
+        "seal_no": null,
+        "note": "Phone battery died, could not note the seal."
+      },
+      "hub": {
+        "at": "2026-12-16T20:05:00+05:30",
+        "name": "Hub 3",
+        "weight_g": null,
+        "seal_no": "S28210"
+      },
+      "warehouse": {
+        "at": null,
+        "serial_shipped": "NPB2-538690",
+        "serial_received": null,
+        "inspection_note": "Waiting for inspection."
+      }
+    }
+  }
+]

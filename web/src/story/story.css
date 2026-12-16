@@ -1,0 +1,154 @@
+/* The opening story. Cut paper and thread on cardboard, lit from the top left. */
+.story { height: 100dvh; min-height: 560px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
+.story .top { position: relative; z-index: 3; }
+.scene { display: grid; grid-template-columns: minmax(300px, 37fr) 63fr; gap: 28px; align-items: center; padding: 0 28px; min-height: 0; }
+
+.caption { position: relative; z-index: 2; }
+.caption h1 { font: 900 clamp(46px, 6.1vw, 122px)/.88 var(--big); letter-spacing: -.012em; text-wrap: balance; white-space: pre-line; }
+.caption-text { margin-top: .9em; font-size: clamp(18px, 1.65vw, 32px); font-weight: 550; line-height: 1.38; max-width: 34ch; }
+.tool { margin-top: 1.3em; padding: 12px 16px 13px; background: var(--print); color: var(--label); font-size: clamp(16px, 1.32vw, 25px); line-height: 1.35; max-width: 38ch; }
+.tool strong { display: block; font: 800 1.5em/1.15 var(--big); color: var(--tape); }
+.memory-switch { display: flex; margin-top: 24px; }
+.memory-switch button { padding: 13px 20px; font: 800 28px/1 var(--big); border-width: 3px; }
+.memory-switch button + button { border-left: 0; }
+.caption-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.small { margin-top: 14px; font-size: 15px; max-width: 42ch; }
+
+.caption h1 { animation: say .5s cubic-bezier(.2, .8, .2, 1) both; }
+.caption-text { animation: say .5s .12s cubic-bezier(.2, .8, .2, 1) both; }
+.tool { animation: slip-in .45s .75s cubic-bezier(.2, .9, .25, 1) both; }
+@keyframes say { from { opacity: 0; transform: translateX(-22px); } }
+@keyframes slip-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+/* Stage: one em is one hundredth of its width */
+.stage-frame { container-type: inline-size; width: min(100%, calc((100dvh - 215px) * 1.316)); justify-self: center; }
+.stage { position: relative; font-size: 1cqw; height: 76em; line-height: 1.2; }
+.stage > * { position: absolute; left: 0; top: 0; }
+.stage p, .stage h3 { font-size: 3em; }
+
+/* Return labels */
+.st-card { width: 30em; height: 42em; padding: 2em 2.2em; background: var(--label); border: .4em solid var(--print);
+  box-shadow: .7em .8em 0 rgb(0 0 0 / .2); transform-origin: 0 0; transition: transform .85s cubic-bezier(.3, .9, .25, 1), opacity .5s, visibility .5s; }
+.stage .st-card h3 { font: 900 8em/.9 var(--big); }
+.stage .st-card p { font-size: 2.6em; font-weight: 550; line-height: 1.25; }
+.stage .st-card .st-weight { position: relative; margin-top: .3em; font: 850 4.3em/1.08 var(--big); color: var(--red); min-height: 2.1em; }
+.st-weight span { position: relative; }
+.stage .st-card .st-corrected { color: var(--print); animation: calm-down .2s var(--wait, 0ms) both; }
+@keyframes calm-down { from { color: var(--red); } }
+.st-corrected span::after { content: ""; position: absolute; left: -.1em; right: -.1em; top: 50%; border-top: .11em solid var(--red); transform-origin: 0 0; animation: draw .35s var(--wait, 0ms) both; }
+.st-corrected b { display: block; width: max-content; background: var(--tape); padding: 0 .2em; font-weight: 850; animation: slip-in .35s calc(var(--wait, 0ms) + 250ms) both; }
+.stage .st-card .st-alarm { color: var(--red); animation: alarm .5s 2.6s 2 both; }
+.st-stampbox { position: absolute; left: 0; right: 0; bottom: 2em; display: grid; justify-items: center; gap: .4em; }
+.st-stampbox .stamp { font-size: 5.1em; background: rgb(255 255 255 / .86); }
+.st-stampbox .stamp-old { font-size: 2.7em; background: none; animation: retire .3s var(--wait, 0ms) both; }
+@keyframes retire { from { opacity: 1; transform: translateY(1.95em) rotate(-5deg) scale(1.89); text-decoration-color: transparent; } } /* full size until it is replaced */
+.st-stampbox .stamp-fresh { animation: slam .42s var(--wait, 0ms) cubic-bezier(.2, .9, .25, 1) both; }
+@keyframes draw { from { transform: scaleX(0); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes alarm { 50% { transform: scale(1.08); } }
+@keyframes slam { 0% { opacity: 0; transform: rotate(-18deg) scale(3.2); } 55% { opacity: 1; transform: rotate(-4deg) scale(.9); } 100% { transform: rotate(-5deg) scale(1); } }
+
+/* Scene 1: the scale */
+.st-scale { width: 60em; height: 64em; transform: translate(2em, 4em); animation: thud .4s .5s both; }
+.st-scale svg { width: 100%; display: block; filter: drop-shadow(.7em .8em 0 rgb(0 0 0 / .2)); }
+.st-parcel { animation: drop .55s cubic-bezier(.55, 0, .9, .5) both; }
+.stage .st-display { position: absolute; left: 0; top: calc(43.9em / 11); width: 100%; text-align: center; color: #ff4a40; font: 850 11em/1.25 var(--big); font-variant-numeric: tabular-nums; }
+.stage .st-hub { position: absolute; left: 0; width: 100%; text-align: center; font: 850 3.4em/1 var(--big); top: calc(58.1em / 3.4); }
+.stage .st-tag { position: absolute; left: 0; top: 0; background: var(--tape); border: .12em solid var(--print); padding: .2em .55em; font: 750 4em/1.15 var(--big); transform: rotate(-4deg); animation: land .34s var(--wait) both; }
+@keyframes drop { from { transform: translateY(-560px); } to { transform: translateY(0); } }
+@keyframes thud { 0%, 100% { transform: translate(2em, 4em); } 30% { transform: translate(2em, 5.1em); } 65% { transform: translate(2em, 3.7em); } }
+.stage[data-scene="0"] .st-card { animation: card-in .6s 1.75s cubic-bezier(.2, .9, .25, 1) backwards; }
+@keyframes card-in { from { transform: translate(120em, 10em) rotate(16deg); } }
+
+/* Scene 2: days pass, nothing changes */
+.st-calendar { width: 19em; }
+.stage .st-calendar > p { background: var(--red); color: var(--label); border: .13em solid var(--print); text-align: center; font: 800 3.6em/1.35 var(--big); }
+.st-calendar > div { position: relative; height: 16em; background: var(--label); border: .4em solid var(--print); border-top: 0; overflow: hidden; box-shadow: .7em .8em 0 rgb(0 0 0 / .2); }
+.st-calendar span { position: absolute; inset: 0; display: grid; place-items: center; background: var(--label); font: 900 13em/1 var(--big); animation: page .3s var(--wait) ease-in both; }
+@keyframes page { from { transform: translateY(-101%); } }
+.stage[data-scene="1"] .st-note { animation: flutter .9s 2.7s cubic-bezier(.3, .8, .3, 1) backwards; }
+@keyframes flutter { 0% { transform: translate(64em, 80em) scale(.62) rotate(24deg); opacity: 0; } 60% { transform: translate(34em, 43em) scale(.62) rotate(-5deg); opacity: 1; } }
+
+/* The staff note */
+.st-note { width: 88em; padding: 4em 5em 3.4em; background: #fffbe0; border: .4em solid var(--print); box-shadow: .7em .8em 0 rgb(0 0 0 / .2); transform-origin: 0 0; transition: transform .85s cubic-bezier(.3, .9, .25, 1), opacity .4s, visibility .4s; }
+.stage .st-note p { font: 750 5.6em/1.16 var(--big); }
+.stage .st-note .st-by { margin-top: .6em; font: 600 3.1em/1.2 var(--text); }
+.st-note mark { color: inherit; background: linear-gradient(var(--tape), var(--tape)) 0 55% / 0 82% no-repeat; animation: marker .55s var(--wait) ease-out forwards; }
+@keyframes marker { to { background-size: 100% 82%; } }
+
+/* Scene 3: memory drawers */
+.st-cabinet { width: 98em; transform: translate(1em, 45em); border: .4em solid var(--print); background: var(--print); box-shadow: .7em .8em 0 rgb(0 0 0 / .2); animation: rise .6s cubic-bezier(.2, .9, .25, 1) both; }
+.stage .st-cabinet > p { padding: .25em .6em .3em; color: var(--label); font: 850 4.4em/1.1 var(--big); }
+.st-cabinet ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4em; }
+.st-cabinet li { height: 20em; display: grid; justify-items: center; align-content: end; gap: 1.4em; padding-bottom: 2.4em; background: var(--kraft-dark); }
+.st-cabinet li span { background: var(--label); border: .08em solid var(--print); padding: .1em .55em; font: 850 5em/1.1 var(--big); }
+.st-cabinet li i { width: 12em; height: 2.2em; border: .7em solid var(--print); border-top: 0; border-radius: 0 0 1.4em 1.4em; }
+@keyframes rise { from { transform: translate(1em, 80em); } }
+.st-slip { z-index: 2; padding: .5em 1.3em; background: var(--label); border: .35em solid var(--print); animation: file 1s var(--wait) cubic-bezier(.45, 0, .3, 1) both; }
+.st-slip b { display: block; font: 850 3.4em/1.1 var(--big); }
+@keyframes file {
+  0% { transform: translate(var(--x0), 24em); opacity: 0; }
+  15% { opacity: 1; }
+  82% { transform: translate(var(--x1), 49em) rotate(var(--turn)); opacity: 1; }
+  100% { transform: translate(var(--x1), 52.5em) rotate(var(--turn)); opacity: 1; }
+}
+
+/* Scene 4: what the note means */
+.st-finding { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2em; width: 96em; margin: 0; transform: translate(2em, 52em); }
+.st-finding div { background: var(--label); border: .4em solid var(--print); padding: 1.2em 1.8em 1.6em; animation: pop .4s var(--wait) cubic-bezier(.2, .9, .25, 1.2) both; }
+.st-finding dt { font-size: 3em; font-weight: 600; }
+.st-finding dd { margin: 0; font: 900 5.4em/1 var(--big); white-space: nowrap; }
+@keyframes pop { from { opacity: 0; transform: translateY(-6em) scale(.7); } }
+
+/* Scene 5: the thread */
+.st-threads { width: 100em; height: 76em; z-index: 3; pointer-events: none; overflow: visible; }
+.st-threads circle { fill: var(--red); animation: appear .15s calc(var(--wait) + 650ms) both; }
+.st-threads path { fill: none; stroke: var(--red); stroke-width: .75; stroke-linecap: round; stroke-dasharray: 1 2; animation: thread .8s var(--wait) ease-in-out both; }
+@keyframes thread { from { stroke-dashoffset: 1; opacity: 0; } 4% { opacity: 1; } to { stroke-dashoffset: 0; } }
+.stage .st-card .st-reopen { position: absolute; left: -.15em; right: -.15em; top: -1.5em; background: var(--tape); border: .13em solid var(--print); padding: .12em .5em; font: 850 3.6em/1.15 var(--big); animation: slip-in .35s var(--wait) both; }
+.st-left-alone { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6em; width: 97em; transform: translate(1.5em, 67.6em); }
+.st-left-alone li { background: #e4d2b9; border: .3em dashed #5d4526; padding: .7em 1.2em .9em; animation: appear .4s var(--wait) both; }
+.st-left-alone strong { display: block; font: 850 3.3em/1 var(--big); }
+.st-left-alone span { display: block; font-size: 2.5em; font-weight: 600; white-space: nowrap; }
+
+/* Scene 7: a belief with dates */
+.st-belief { width: 98em; transform: translate(1em, 13em); background: var(--label); border: .4em solid var(--print); padding: 3em 3.4em 3.4em; box-shadow: .7em .8em 0 rgb(0 0 0 / .2); animation: card-up .6s cubic-bezier(.2, .9, .25, 1) both; }
+.stage .st-belief-title { font: 850 5.4em/1.05 var(--big); }
+.st-belief ol { display: grid; grid-template-columns: 1fr 1.25fr 1fr; margin: 2.6em 0; border: .4em solid var(--print); }
+.st-belief li { padding: 2em 1.6em; background: var(--green); color: var(--label); animation: slip-in .7s var(--wait) ease-out both; }
+.st-belief li.bad { background: repeating-linear-gradient(-45deg, var(--tape) 0 3em, #f3c500 3em 6em); color: var(--print); }
+.st-belief li + li { border-left: .4em solid var(--print); }
+.st-belief li strong { display: block; font: 900 6em/1 var(--big); white-space: nowrap; }
+.st-belief li span { font-size: 3em; font-weight: 600; }
+.stage .st-next { font-size: 3.3em; font-weight: 650; animation: appear .5s var(--wait) both; }
+@keyframes card-up { from { transform: translate(1em, 80em) rotate(4deg); } }
+
+/* Route at the bottom: the story is a parcel journey too */
+.route { position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 14px 28px 20px; }
+.route ol { --done: 0; position: relative; flex: 1; display: grid; grid-template-columns: repeat(8, 1fr); margin: 0 10px; }
+.route ol::before, .route ol::after { content: ""; position: absolute; top: 10px; left: 6.25%; width: 87.5%; border-top: 3px solid var(--print); }
+.route ol::before { opacity: .35; }
+.route ol::after { transform: scaleX(var(--done)); transform-origin: 0 0; transition: transform .6s; }
+.route li button { position: relative; z-index: 1; display: grid; justify-items: center; gap: 5px; width: 100%; border: 0; background: none; padding: 0 0 4px; font-size: clamp(15px, 1.05vw, 20px); font-weight: 600; }
+.route li button:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
+.route li i { width: 23px; height: 23px; border: 3px solid var(--print); border-radius: 50%; background: var(--kraft); transition: border-radius .3s, background .3s; }
+.route li.passed i { background: var(--print); }
+.route li [aria-current] { font-weight: 800; }
+.route li [aria-current] i { border-radius: 2px; background: var(--tape); }
+
+@media (max-width: 820px) {
+  .story { height: auto; min-height: 100dvh; overflow: visible; overflow-x: clip; }
+  .story .top { padding-bottom: 8px; }
+  .story .line { display: none; }
+  .story .top .brand { flex: 1; font-size: 34px; }
+  .scene { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 22px; padding: 8px 16px; }
+  .caption { min-height: 300px; }
+  .caption h1 { font-size: 50px; }
+  .stage-frame { width: 100%; overflow: clip; overflow-clip-margin: 8px; }
+  .route { position: sticky; bottom: 0; background: var(--kraft); border-top: var(--rule); padding: 10px 16px; }
+  .route ol { display: none; }
+  .route .main { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story *, .story *::before, .story *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+}

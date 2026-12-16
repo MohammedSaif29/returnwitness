@@ -1,0 +1,92 @@
+[
+  {
+    "note_id": "N-01",
+    "at": "2026-11-05T09:30:00+05:30",
+    "author": "Packing supervisor",
+    "text": "Diwali rush this week. Extra evening shift on Tables 1 and 3."
+  },
+  {
+    "note_id": "N-02",
+    "at": "2026-11-09T10:15:00+05:30",
+    "author": "Hub 9 manager",
+    "text": "CCTV at Hub 9 gate was down from 7 to 9 November. Working now."
+  },
+  {
+    "note_id": "N-03",
+    "at": "2026-11-12T09:00:00+05:30",
+    "author": "Packing supervisor",
+    "text": "Two temporary staff start on Table 2 today, regular team is on leave."
+  },
+  {
+    "note_id": "N-04",
+    "at": "2026-11-15T18:40:00+05:30",
+    "author": "Returns desk",
+    "text": "Third box from Van 12 with a changed seal. Customers are saying everything was inside at pickup. Raised with courier."
+  },
+  {
+    "note_id": "N-05",
+    "at": "2026-11-18T08:50:00+05:30",
+    "author": "Hub 3 manager",
+    "text": "Heavy rain last evening, some cartons got wet. Torn cartons are kept on the side rack."
+  },
+  {
+    "note_id": "N-06",
+    "at": "2026-11-20T10:05:00+05:30",
+    "author": "Packing supervisor",
+    "text": "Table 2 pe naye log charger daalna bhool rahe the, 12 se 19 November tak. Aaj se checklist lagayi hai, ab theek hai."
+  },
+  {
+    "note_id": "N-07",
+    "at": "2026-11-20T17:30:00+05:30",
+    "author": "Courier account manager",
+    "text": "Driver on Van 12 has been removed. New driver from 21 November. We accept the open claims."
+  },
+  {
+    "note_id": "N-08",
+    "at": "2026-11-25T11:20:00+05:30",
+    "author": "Maintenance",
+    "text": "Hub 3 scale checked with test weights. Correct to within 2 g."
+  },
+  {
+    "note_id": "N-09",
+    "at": "2026-11-28T16:10:00+05:30",
+    "author": "Returns desk",
+    "text": "All old Table 2 charger complaints closed. Chargers sent to customers."
+  },
+  {
+    "note_id": "N-10",
+    "at": "2026-12-02T12:00:00+05:30",
+    "author": "Maintenance",
+    "text": "Hub 9 scale checked with test weights. Correct to within 3 g."
+  },
+  {
+    "note_id": "N-11",
+    "at": "2026-12-03T08:20:00+05:30",
+    "author": "Hub 7 manager",
+    "text": "Power cut at Hub 7 last night, came back with a surge. Printer and lights restarted, work is normal."
+  },
+  {
+    "note_id": "N-12",
+    "at": "2026-12-07T15:45:00+05:30",
+    "author": "Packing supervisor",
+    "text": "Label printer on Table 3 is printing faintly. Ribbon changed."
+  },
+  {
+    "note_id": "N-13",
+    "at": "2026-12-10T18:00:00+05:30",
+    "author": "Returns desk",
+    "text": "Short of inspectors this week. Some phones are only being checked for serial number, not accessories."
+  },
+  {
+    "note_id": "N-14",
+    "at": "2026-12-12T09:40:00+05:30",
+    "author": "Hub 9 manager",
+    "text": "New gate timing at Hub 9, last van in by 8 pm."
+  },
+  {
+    "note_id": "N-15",
+    "at": "2026-12-15T17:15:00+05:30",
+    "author": "Returns desk",
+    "text": "Same dead Veltro phone has come back from two different accounts. Please always check old serial numbers."
+  }
+]

@@ -1,0 +1,19 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+node_modules/
+web/dist/
+web/site/
+var/
+
+# Remove the next line after the final test, so judges can see the answers.
+answers_SECRET/
+
+# The team's own notes and drafts
+docs/content/
+docs/CODEZERO.md
+docs/DEMO_SCRIPT.md
+docs/SUBMISSION.md
+video/story.mp4
