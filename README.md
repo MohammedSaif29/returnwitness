@@ -16,6 +16,7 @@ When new information proves that evidence wrong, it reopens the affected returns
 
 | | |
 |---|---|
+| **Website** | **[mohammedsaif29.github.io/returnwitness](https://mohammedsaif29.github.io/returnwitness/)** |
 | **Demo video** | [One minute, with voice](video/story-with-voice.mp4) |
 | **The working app** | [Set it up](#set-it-up) with six commands |
 | **How Hindsight is used** | [How ReturnWitness uses Hindsight](docs/HINDSIGHT.md) |
@@ -23,6 +24,9 @@ When new information proves that evidence wrong, it reopens the affected returns
 
 The app opens with an animated story that explains the idea in about a minute. Use the arrow keys to move through it.
 **Open the live desk** leads to the working app, where you can watch each backend step as it runs.
+
+The website has no server and holds no keys. Its desk replays one recorded run of the real agent, at the speed it
+really happened, and says so on the screen. To add your own notes and check other returns, run the app yourself.
 
 ## The demo in one minute
 

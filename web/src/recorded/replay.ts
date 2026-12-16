@@ -21,7 +21,7 @@ let loading: Promise<Run> | undefined;
 const files = import.meta.glob<{ default: Run }>("./run.json"); // allowed to be missing, so a fresh copy still builds
 const run = () => (loading ??= (async () => {
   const load = files["./run.json"];
-  if (!load) throw new Error("There is no recorded run yet. Make one with: python tools/record_demo.py");
+  if (!load) throw new Error("The recorded run is not on this website yet. Please come back later.");
   const saved = (await load()).default;
   saved.start.recorded_at = saved.note.state.recorded_at = saved.recorded_at;
   return saved;
