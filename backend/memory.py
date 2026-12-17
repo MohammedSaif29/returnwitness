@@ -8,7 +8,7 @@ import asyncio
 
 from hindsight_client import Hindsight
 
-from .cases import date_at, day, places, tag
+from .cases import date_at, day, in_india, places, places_in_text, tag
 from .config import Settings
 from .schemas import AppError, Document, Memory
 
@@ -83,7 +83,7 @@ class HindsightMemory:
         except Exception as error:
             raise explain(error) from error
 
-    async def _recall(self, query: str, **options) -> list[Memory]:
+    async def _recall(self, query: str, place: str | None = None, **options) -> list[Memory]:
         for last_try in (False, True):  # a search changes nothing, so it is safe to ask again
             try:
                 response = await asyncio.wait_for(self.client.arecall(
@@ -93,7 +93,8 @@ class HindsightMemory:
                 if last_try or getattr(error, "status", None) in (401, 402, 403, 404):
                     raise explain(error) from error
         facts = response.source_facts or {}
-        return [Memory(text=r.text, date=(r.occurred_start or r.mentioned_at), doc_id=r.document_id,
+        return [Memory(text=r.text, date=in_india(r.occurred_start or r.mentioned_at), until=in_india(r.occurred_end),
+                       doc_id=r.document_id, place=place,
                        kind="belief" if r.type == "observation" else "fact", supported_by=r.proof_count,
                        sources=sorted({facts[i].document_id for i in r.source_fact_ids or []
                                        if i in facts and facts[i].document_id}))
@@ -106,7 +107,7 @@ class HindsightMemory:
         """
         searches = []
         for place in places(case):
-            here = {"tags": [tag(place)], "tags_match": "any_strict"}
+            here = {"place": place, "tags": [tag(place)], "tags_match": "any_strict"}
             searches.append(self._recall(
                 f"Was anything at {place} faulty, repaired, replaced or changed?", max_tokens=500, **here))
             searches.append(self._recall(
@@ -117,12 +118,15 @@ class HindsightMemory:
             f"{case['journey']['warehouse']['inspection_note']}", max_tokens=450)
         *by_place, about_item = await asyncio.gather(*searches, item)
         # A first decision about another return may be wrong, so a place is judged by notes and final results only.
-        proved = [[m for m in group if not only_decisions(m)] for group in by_place]
+        # A problem that does not cover the day this parcel was there is dropped before the model sees it.
+        proved = [[m for m in group if not only_decisions(m) and applies(m, case)] for group in by_place]
+        about_item = [m for m in about_same_item(about_item, serial) if applies(m, case)]
         # What staff wrote about a place comes first. It is the most direct evidence, and there is little of it.
         notes = [[m for m in group if from_note(m)] for group in proved[::2]]
         first = merge(notes, case["case_id"], limit=8)
         rest = merge([*proved[::2], about_item, *proved[1::2]], case["case_id"])
-        return merge([first + rest], case["case_id"])
+        found = merge([first + rest], case["case_id"])
+        return [m.model_copy(update={"label": label(m, case)}) for m in found]
 
     async def decisions_at(self, place: str, about: str) -> set[str]:
         """Case numbers that memory connects to a place."""
@@ -157,6 +161,46 @@ def only_decisions(memory: Memory) -> bool:
     """True if all that backs this memory is a first decision, which nobody has proved yet."""
     docs = came_from(memory)
     return bool(docs) and all("-decision-" in d for d in docs)
+
+
+def about_same_item(memories: list[Memory], serial: str | None) -> list[Memory]:
+    """What was seen on another parcel says nothing about this one, unless it is the very same item."""
+    return [m for m in memories if not only_decisions(m) or (serial and serial in m.text)]
+
+
+def period(memory: Memory) -> tuple[str, str] | None:
+    """First and last day of a problem in a staff note. None for a single event, or when it is not from a note."""
+    start, end = (memory.date or "")[:10], (memory.until or "")[:10]
+    return (start, end) if from_note(memory) and start and end > start else None
+
+
+def applies(memory: Memory, case: dict) -> bool:
+    """False when a problem was over, or had not started, on the day this parcel was at that place.
+
+    This is date arithmetic, so code does it. Asked to check the dates itself, the model still blamed a problem
+    that had ended two weeks before the parcel came.
+    """
+    days = period(memory)
+    named = [memory.place] if memory.place else places_in_text(memory.text)
+    here = [d for d in (date_at(case, place) for place in named) if d]
+    return not days or not here or any(days[0] <= d <= days[1] for d in here)
+
+
+def label(memory: Memory, case: dict) -> str:
+    """What plain code can tell the model about a memory: where it came from, and when.
+
+    Without it the model read another parcel's warehouse check as if it were this one's.
+    """
+    others = sorted({d.split("-decision-")[0].removesuffix("-outcome") for d in came_from(memory) if d[0] in "RU"})
+    parts = ["learned belief"] if memory.kind == "belief" else []
+    if from_note(memory):
+        parts.append("staff note")
+    elif others:
+        parts.append(f"about another return, {', '.join(others)}, not this parcel")
+    parts.append(f"{day(memory.date)} to {day(memory.until)}" if period(memory) else day(memory.date))
+    if period(memory) and memory.place:
+        parts.append(f"this parcel was at {memory.place} on {day(date_at(case, memory.place))}, inside those dates")
+    return "; ".join(parts)
 
 
 def merge(groups: list[list[Memory]], case_id: str, limit: int = 16) -> list[Memory]:

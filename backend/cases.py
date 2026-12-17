@@ -5,12 +5,15 @@ Customer names are left out of everything that goes to Hindsight or Groq.
 """
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .schemas import Document
 
 PLACE = re.compile(r"\b(Hub|Table|Van)(?:\s+(\d+)|s\s+(\d+(?:(?:\s*,\s*|\s+and\s+)\d+)*))\b", re.IGNORECASE)
+
+
+IST = timezone(timedelta(hours=5, minutes=30))
 
 
 def load_json(path: Path):
@@ -22,6 +25,11 @@ def day(iso: str | None) -> str:
         return "not recorded"
     d = datetime.fromisoformat(iso)
     return f"{d.day} {d:%b %Y}"
+
+
+def in_india(iso: str | None) -> str | None:
+    """Memory answers in UTC, where midnight in India is still the day before."""
+    return datetime.fromisoformat(iso).astimezone(IST).isoformat() if iso else None
 
 
 def places(case: dict) -> list[str]:
@@ -69,8 +77,8 @@ def against_full_box(case: dict) -> str:
     """Compared here in code, because the model is bad at noticing it. A few grams are normal."""
     change = case["journey"]["packed"]["weight_g"] - case["standard_weight_g"]
     if abs(change) <= 10:
-        return "which is the weight of a complete box"
-    return f"{abs(change)} g {'lighter' if change < 0 else 'heavier'} than a complete box"
+        return "which is the weight of a complete box, so nothing was left out when we packed it"
+    return f"{abs(change)} g {'lighter' if change < 0 else 'heavier'} than a complete box, so it was already wrong when it left us"
 
 
 def facts(case: dict) -> str:
@@ -85,8 +93,8 @@ def facts(case: dict) -> str:
                   + ("same as packed." if change == 0
                      else f"{abs(change)} g {'lighter' if change < 0 else 'heavier'} than packed."))
     seal = compare(pickup["seal_no"], hub["seal_no"],
-                   "Seal number was the same at pickup and at the hub.",
-                   "Seal number was DIFFERENT at pickup and at the hub.",
+                   "Seal number was the same at pickup and at the hub, so nobody opened it after the customer handed it over.",
+                   "Seal number was DIFFERENT at pickup and at the hub, so it was opened after the customer handed it over.",
                    "Seal number was not written down at pickup.")
     serial = compare(wh["serial_shipped"], wh["serial_received"],
                      "Serial number received is the one we shipped.",

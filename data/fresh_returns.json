@@ -1,0 +1,392 @@
+[
+  {
+    "case_id": "F-01",
+    "order_id": "NS-31413",
+    "customer": "Harish Menon",
+    "area": "LB Nagar",
+    "product": "Kiva beard trimmer",
+    "sku": "KTRM",
+    "standard_weight_g": 330,
+    "customer_reason": "Motor makes a loud noise.",
+    "journey": {
+      "packed": {
+        "at": "2026-11-26T11:21:00+05:30",
+        "table": "Table 1",
+        "weight_g": 331
+      },
+      "delivered": {
+        "at": "2026-11-28T16:21:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-05T12:40:00+05:30",
+        "van": "Van 6",
+        "seal_no": "S11071",
+        "note": "Sealed box."
+      },
+      "hub": {
+        "at": "2026-12-05T17:40:00+05:30",
+        "name": "Hub 7",
+        "weight_g": 129,
+        "seal_no": "S11071"
+      },
+      "warehouse": {
+        "at": "2026-12-06T14:27:00+05:30",
+        "serial_shipped": "KTRM-143119",
+        "serial_received": "KTRM-143119",
+        "inspection_note": "Trimmer present, serial matches, noise confirmed. Comb not checked."
+      }
+    }
+  },
+  {
+    "case_id": "F-02",
+    "order_id": "NS-31426",
+    "customer": "Deepika Reddy",
+    "area": "Uppal",
+    "product": "Veltro Tab 8 tablet",
+    "sku": "VTB8",
+    "standard_weight_g": 690,
+    "customer_reason": "Speaker crackles.",
+    "journey": {
+      "packed": {
+        "at": "2026-12-02T11:22:00+05:30",
+        "table": "Table 2",
+        "weight_g": 689
+      },
+      "delivered": {
+        "at": "2026-12-04T16:22:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-11T13:05:00+05:30",
+        "van": "Van 6",
+        "seal_no": "S15342",
+        "note": "Customer taped it in front of me."
+      },
+      "hub": {
+        "at": "2026-12-11T18:05:00+05:30",
+        "name": "Hub 7",
+        "weight_g": 491,
+        "seal_no": "S15342"
+      },
+      "warehouse": {
+        "at": "2026-12-12T14:34:00+05:30",
+        "serial_shipped": "VTB8-151038",
+        "serial_received": "VTB8-151038",
+        "inspection_note": "Tablet present, serial matches. Crackle confirmed. Box contents not listed."
+      }
+    }
+  },
+  {
+    "case_id": "F-03",
+    "order_id": "NS-31439",
+    "customer": "Sameer Qadri",
+    "area": "Nagole",
+    "product": "Nuvo 20000 mAh power bank",
+    "sku": "NPB2",
+    "standard_weight_g": 460,
+    "customer_reason": "Bought the wrong size.",
+    "journey": {
+      "packed": {
+        "at": "2026-12-06T11:23:00+05:30",
+        "table": "Table 3",
+        "weight_g": 460
+      },
+      "delivered": {
+        "at": "2026-12-08T16:23:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-15T14:10:00+05:30",
+        "van": "Van 6",
+        "seal_no": "S19613",
+        "note": "Sealed."
+      },
+      "hub": {
+        "at": "2026-12-15T19:10:00+05:30",
+        "name": "Hub 7",
+        "weight_g": 259,
+        "seal_no": "S19613"
+      },
+      "warehouse": {
+        "at": "2026-12-16T14:41:00+05:30",
+        "serial_shipped": "NPB2-158957",
+        "serial_received": "NPB2-158957",
+        "inspection_note": "Power bank present, serial matches. Works."
+      }
+    }
+  },
+  {
+    "case_id": "F-04",
+    "order_id": "NS-31452",
+    "customer": "Rohit Agarwal",
+    "area": "Uppal",
+    "product": "Veltro A14 5G phone",
+    "sku": "VA14",
+    "standard_weight_g": 480,
+    "customer_reason": "Found a better price.",
+    "journey": {
+      "packed": {
+        "at": "2026-12-01T11:24:00+05:30",
+        "table": "Table 1",
+        "weight_g": 481
+      },
+      "delivered": {
+        "at": "2026-12-03T16:24:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-10T13:40:00+05:30",
+        "van": "Van 6",
+        "seal_no": "S23884",
+        "note": "Sealed."
+      },
+      "hub": {
+        "at": "2026-12-10T18:40:00+05:30",
+        "name": "Hub 7",
+        "weight_g": 196,
+        "seal_no": "S23884"
+      },
+      "warehouse": {
+        "at": "2026-12-11T14:48:00+05:30",
+        "serial_shipped": "VA14-166876",
+        "serial_received": "VA14-166876",
+        "inspection_note": "Phone present, serial matches. No charger in the box. Seal was not broken."
+      }
+    }
+  },
+  {
+    "case_id": "F-05",
+    "order_id": "NS-31465",
+    "customer": "Meena Pillai",
+    "area": "LB Nagar",
+    "product": "Veltro A14 5G phone",
+    "sku": "VA14",
+    "standard_weight_g": 480,
+    "customer_reason": "Heats up.",
+    "journey": {
+      "packed": {
+        "at": "2026-11-22T11:25:00+05:30",
+        "table": "Table 3",
+        "weight_g": 479
+      },
+      "delivered": {
+        "at": "2026-11-24T16:25:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-01T13:00:00+05:30",
+        "van": "Van 6",
+        "seal_no": "S28155",
+        "note": "Sealed."
+      },
+      "hub": {
+        "at": "2026-12-01T18:00:00+05:30",
+        "name": "Hub 7",
+        "weight_g": 396,
+        "seal_no": "S28155"
+      },
+      "warehouse": {
+        "at": "2026-12-02T14:55:00+05:30",
+        "serial_shipped": "VA14-174795",
+        "serial_received": "VA14-174795",
+        "inspection_note": "Phone present, serial matches. No charger in the box. Seal was not broken."
+      }
+    }
+  },
+  {
+    "case_id": "F-06",
+    "order_id": "NS-31478",
+    "customer": "Vivek Chandra",
+    "area": "Ameerpet",
+    "product": "Veltro Buds Pro earbuds",
+    "sku": "VBUD",
+    "standard_weight_g": 140,
+    "customer_reason": "Poor sound.",
+    "journey": {
+      "packed": {
+        "at": "2026-12-05T11:26:00+05:30",
+        "table": "Table 2",
+        "weight_g": 141
+      },
+      "delivered": {
+        "at": "2026-12-07T16:26:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-14T12:30:00+05:30",
+        "van": "Van 8",
+        "seal_no": "S32426",
+        "note": "Small box, sealed."
+      },
+      "hub": {
+        "at": "2026-12-14T17:30:00+05:30",
+        "name": "Hub 9",
+        "weight_g": 140,
+        "seal_no": "S32426"
+      },
+      "warehouse": {
+        "at": "2026-12-15T14:02:00+05:30",
+        "serial_shipped": "VBUD-182714",
+        "serial_received": "VBUD-614852",
+        "inspection_note": "Earbuds look older. Serial does not match this order."
+      }
+    }
+  },
+  {
+    "case_id": "F-07",
+    "order_id": "NS-31491",
+    "customer": "Sneha Kulkarni",
+    "area": "Miyapur",
+    "product": "Veltro A14 5G phone",
+    "sku": "VA14",
+    "standard_weight_g": 480,
+    "customer_reason": "Signal is weak.",
+    "journey": {
+      "packed": {
+        "at": "2026-12-06T11:27:00+05:30",
+        "table": "Table 1",
+        "weight_g": 480
+      },
+      "delivered": {
+        "at": "2026-12-08T16:27:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-15T13:20:00+05:30",
+        "van": "Van 12",
+        "seal_no": "S36697",
+        "note": "Phone and charger seen, then sealed."
+      },
+      "hub": {
+        "at": "2026-12-15T18:20:00+05:30",
+        "name": "Hub 3",
+        "weight_g": 397,
+        "seal_no": "S43531"
+      },
+      "warehouse": {
+        "at": "2026-12-16T14:09:00+05:30",
+        "serial_shipped": "VA14-190633",
+        "serial_received": "VA14-190633",
+        "inspection_note": "Phone present, serial matches. No charger. Seal sticker is not the one from pickup."
+      }
+    }
+  },
+  {
+    "case_id": "F-08",
+    "order_id": "NS-31504",
+    "customer": "Reuben Mathew",
+    "area": "Kukatpally",
+    "product": "Kiva hair dryer",
+    "sku": "KDRY",
+    "standard_weight_g": 620,
+    "customer_reason": "Got one as a gift already.",
+    "journey": {
+      "packed": {
+        "at": "2026-12-03T11:28:00+05:30",
+        "table": "Table 3",
+        "weight_g": 621
+      },
+      "delivered": {
+        "at": "2026-12-05T16:28:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-12T11:50:00+05:30",
+        "van": "Van 5",
+        "seal_no": "S40968",
+        "note": "Sealed."
+      },
+      "hub": {
+        "at": "2026-12-12T16:50:00+05:30",
+        "name": "Hub 3",
+        "weight_g": 619,
+        "seal_no": "S40968"
+      },
+      "warehouse": {
+        "at": "2026-12-13T14:16:00+05:30",
+        "serial_shipped": "KDRY-198552",
+        "serial_received": "KDRY-198552",
+        "inspection_note": "Unused, all parts present."
+      }
+    }
+  },
+  {
+    "case_id": "F-09",
+    "order_id": "NS-31517",
+    "customer": "Aisha Begum",
+    "area": "Miyapur",
+    "product": "Veltro A14 5G phone",
+    "sku": "VA14",
+    "standard_weight_g": 480,
+    "customer_reason": "No charger in the box.",
+    "journey": {
+      "packed": {
+        "at": "2026-11-16T11:29:00+05:30",
+        "table": "Table 2",
+        "weight_g": 397
+      },
+      "delivered": {
+        "at": "2026-11-18T16:29:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-06T12:25:00+05:30",
+        "van": "Van 4",
+        "seal_no": "S45239",
+        "note": "Customer says it came like this."
+      },
+      "hub": {
+        "at": "2026-12-06T17:25:00+05:30",
+        "name": "Hub 3",
+        "weight_g": 398,
+        "seal_no": "S45239"
+      },
+      "warehouse": {
+        "at": "2026-12-07T14:23:00+05:30",
+        "serial_shipped": "VA14-206471",
+        "serial_received": "VA14-206471",
+        "inspection_note": "Phone present, serial matches. No charger."
+      }
+    }
+  },
+  {
+    "case_id": "F-10",
+    "order_id": "NS-31530",
+    "customer": "Naveen Goud",
+    "area": "Begumpet",
+    "product": "Veltro Tab 8 tablet",
+    "sku": "VTB8",
+    "standard_weight_g": 690,
+    "customer_reason": "Touch does not respond.",
+    "journey": {
+      "packed": {
+        "at": "2026-12-06T11:30:00+05:30",
+        "table": "Table 1",
+        "weight_g": 690
+      },
+      "delivered": {
+        "at": "2026-12-08T16:30:00+05:30",
+        "otp_confirmed": true
+      },
+      "picked_up": {
+        "at": "2026-12-15T12:45:00+05:30",
+        "van": "Van 8",
+        "seal_no": null,
+        "note": "Raining, seal number not noted."
+      },
+      "hub": {
+        "at": "2026-12-15T17:45:00+05:30",
+        "name": "Hub 9",
+        "weight_g": 612,
+        "seal_no": "S49510"
+      },
+      "warehouse": {
+        "at": "2026-12-16T14:30:00+05:30",
+        "serial_shipped": "VTB8-214390",
+        "serial_received": "VTB8-214390",
+        "inspection_note": "Tablet present, serial matches. Adapter missing."
+      }
+    }
+  }
+]

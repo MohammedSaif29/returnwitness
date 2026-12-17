@@ -39,7 +39,7 @@ def make(cid, hub_at, customer, area, sku, table, packed_g, van, hub, hub_g, rea
     serial: "same", "pending" (not inspected yet), or the different serial received
     """
     name, standard_g, prefix = PRODUCTS[sku]
-    n = int(cid.split("-")[1]) + (500 if cid.startswith("U") else 0)
+    n = int(cid.split("-")[1]) + {"R": 0, "U": 500, "F": 800}[cid[0]]
     hub_t = datetime.strptime("2026-" + hub_at, "%Y-%m-%d %H:%M")
     packed_t = (datetime.strptime("2026-" + packed_on, "%Y-%m-%d").replace(hour=11, minute=n % 60)
                 if packed_on else (hub_t - timedelta(days=9)).replace(hour=11, minute=n % 60))
@@ -316,7 +316,8 @@ UNSEEN = [
          "Phone present, serial matches. Charger, cable and case are not in the box. Seal was not broken.",
          checked_on="12-17 18:10"),
     make("U-04", "12-12 18:50", "Ishita Kapoor", "Uppal", "VA14", T3, 479, "Van 6", H7, 281,
-         "Too slow.", "Sealed.", "Serial is different from the one we shipped. Corner is dented."),
+         "Too slow.", "Sealed.", "Serial is different from the one we shipped. Corner is dented.",
+         serial="VA14-338206"),
     make("U-05", "12-10 17:15", "Padma Venkatesh", "Ameerpet", "VA14", T2, 398, "Van 8", H9, 399,
          "There was no charger in my box. I was travelling so returning late.", "Customer says charger never came.",
          "Phone present, serial matches. No charger.", packed_on="11-18"),
@@ -337,6 +338,37 @@ UNSEEN = [
 ]
 
 
+# Written after the agent's rules were final, committed, and only then scored. Once.
+FRESH = [
+    make("F-01", "12-05 17:40", "Harish Menon", "LB Nagar", "KTRM", T1, 331, "Van 6", H7, 129,
+         "Motor makes a loud noise.", "Sealed box.",
+         "Trimmer present, serial matches, noise confirmed. Comb not checked."),
+    make("F-02", "12-11 18:05", "Deepika Reddy", "Uppal", "VTB8", T2, 689, "Van 6", H7, 491,
+         "Speaker crackles.", "Customer taped it in front of me.",
+         "Tablet present, serial matches. Crackle confirmed. Box contents not listed."),
+    make("F-03", "12-15 19:10", "Sameer Qadri", "Nagole", "NPB2", T3, 460, "Van 6", H7, 259,
+         "Bought the wrong size.", "Sealed.", "Power bank present, serial matches. Works."),
+    make("F-04", "12-10 18:40", "Rohit Agarwal", "Uppal", "VA14", T1, 481, "Van 6", H7, 196,
+         "Found a better price.", "Sealed.",
+         "Phone present, serial matches. No charger in the box. Seal was not broken."),
+    make("F-05", "12-01 18:00", "Meena Pillai", "LB Nagar", "VA14", T3, 479, "Van 6", H7, 396,
+         "Heats up.", "Sealed.", "Phone present, serial matches. No charger in the box. Seal was not broken."),
+    make("F-06", "12-14 17:30", "Vivek Chandra", "Ameerpet", "VBUD", T2, 141, "Van 8", H9, 140,
+         "Poor sound.", "Small box, sealed.", "Earbuds look older. Serial does not match this order.",
+         serial="VBUD-614852"),
+    make("F-07", "12-15 18:20", "Sneha Kulkarni", "Miyapur", "VA14", T1, 480, "Van 12", H3, 397,
+         "Signal is weak.", "Phone and charger seen, then sealed.",
+         "Phone present, serial matches. No charger. Seal sticker is not the one from pickup.", seal="changed"),
+    make("F-08", "12-12 16:50", "Reuben Mathew", "Kukatpally", "KDRY", T3, 621, "Van 5", H3, 619,
+         "Got one as a gift already.", "Sealed.", "Unused, all parts present."),
+    make("F-09", "12-06 17:25", "Aisha Begum", "Miyapur", "VA14", T2, 397, "Van 4", H3, 398,
+         "No charger in the box.", "Customer says it came like this.",
+         "Phone present, serial matches. No charger.", packed_on="11-16"),
+    make("F-10", "12-15 17:45", "Naveen Goud", "Begumpet", "VTB8", T1, 690, "Van 8", H9, 612,
+         "Touch does not respond.", "Raining, seal number not noted.",
+         "Tablet present, serial matches. Adapter missing.", seal="missing"),
+]
+
 
 def save(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -349,3 +381,4 @@ if __name__ == "__main__":
     save(ROOT / "data/notes.json", NOTES)
     save(ROOT / "data/live_demo_note.json", LIVE_NOTE)
     save(ROOT / "data/unseen_returns.json", UNSEEN)
+    save(ROOT / "data/fresh_returns.json", FRESH)

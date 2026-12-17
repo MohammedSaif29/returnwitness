@@ -1,6 +1,7 @@
 """Scores the agent on the unseen returns, with memory off and then on. The testing member runs this:
 
-    python -m backend.score
+    python -m backend.score          the 10 returns we used while building
+    python -m backend.score fresh    10 returns written after the rules were final
 
 It uses the same model and the same rules both times. It never prints the secret answers.
 Run it on a freshly reset demo. It adds the Hub 7 scale note to memory, then removes it again.
@@ -20,14 +21,9 @@ from .schemas import AppError
 PAUSE = 45  # seconds between returns, to stay under Groq's free limit for one minute
 
 
-def load_tests() -> tuple[list[dict], dict]:
-    cases, answers = [], {}
-    for name in ("unseen", "extra"):  # "extra" is optional: returns written by the testing member
-        case_file, answer_file = ROOT / f"data/{name}_returns.json", ROOT / f"answers_SECRET/{name}_answers.json"
-        if case_file.exists() and answer_file.exists():
-            cases += load_json(case_file)
-            answers |= load_json(answer_file)
-    return cases, answers
+def load_tests(name: str) -> tuple[list[dict], dict]:
+    answer_file = ROOT / f"answers_SECRET/{name}_answers.json"
+    return load_json(ROOT / f"data/{name}_returns.json"), load_json(answer_file) if answer_file.exists() else {}
 
 
 def count(results: dict, answers: dict) -> dict:
@@ -36,13 +32,13 @@ def count(results: dict, answers: dict) -> dict:
             "out_of": len(results), "missed": [c for c, r in results.items() if r["status"] != answers[c]["status"]]}
 
 
-async def main() -> int:
+async def main(name: str = "unseen") -> int:
     settings = load_settings()
     if settings.mode != "live":
         print("Scoring needs real keys, because practice mode is not the real agent. "
               f"Missing in .env: {', '.join(settings.missing_keys)}")
         return 1
-    cases, answers = load_tests()
+    cases, answers = load_tests(name)
     if not answers:
         print("The secret answers are not in this copy. Ask the testing member to run this.")
         return 1
@@ -76,14 +72,18 @@ async def main() -> int:
               "memory_off": count(off, answers), "memory_on": count(on, answers),
               "answers_given": {"memory_off": off, "memory_on": on}}
     (ROOT / "results").mkdir(exist_ok=True)
-    (ROOT / "results/score.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    saved = "results/score.json" if name == "unseen" else f"results/score-{name}.json"
+    (ROOT / saved).write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for label, key in (("Memory off", "memory_off"), ("Memory on ", "memory_on")):
         s = result[key]
         print(f"{label}: {s['status_right']} of {s['out_of']} decisions right, {s['cause_right']} causes right. "
               f"Missed: {', '.join(s['missed']) or 'none'}")
-    print("Saved to results/score.json")
+    print(f"Saved to {saved}")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(asyncio.run(main()))
+    chosen = sys.argv[1] if len(sys.argv) > 1 else "unseen"
+    if chosen not in ("unseen", "fresh"):
+        sys.exit("Choose unseen or fresh.")
+    sys.exit(asyncio.run(main(chosen)))

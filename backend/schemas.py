@@ -29,6 +29,9 @@ class Memory(BaseModel):
     """One thing that came back from memory."""
     text: str
     date: str | None = None
+    until: str | None = None      # last day, when it describes a period
+    place: str | None = None      # the hub, table or van we were asking about
+    label: str = ""               # what our own code can say about it, for the model
     doc_id: str | None = None
     kind: str = "fact"            # "fact" or "belief"
     supported_by: int | None = None  # for beliefs: how many facts back it up

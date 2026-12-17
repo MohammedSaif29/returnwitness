@@ -5,7 +5,7 @@ import pytest
 
 from backend.cases import load_json, starting_documents
 from backend.config import Settings
-from backend.memory import HindsightMemory, merge, only_decisions
+from backend.memory import HindsightMemory, about_same_item, applies, label, merge, only_decisions
 from backend.schemas import AppError, Memory
 
 DATA = Settings().data_dir
@@ -68,6 +68,42 @@ def test_unproved_and_own_decisions_are_not_used_against_a_place():
     note = Memory(text="The scale was replaced", doc_id="L-01")
     assert only_decisions(other) and only_decisions(own) and not only_decisions(note)
     assert merge([[own, note], [Memory(text="Return R-118 was light", kind="belief")]], "R-118") == [note]
+
+
+def test_code_checks_whether_an_old_problem_covered_this_parcel():
+    # R-118 was at Hub 7 on 8 December. Hindsight gives dates in UTC, so these are whole days in India.
+    def problem(start, end, **source):
+        return Memory(text="The scale read low", place="Hub 7", date=start, until=end, **source)
+    during = problem("2026-12-03T00:00:00+05:30", "2026-12-16T00:00:00+05:30", doc_id="L-01")
+    before = problem("2026-11-12T00:00:00+05:30", "2026-11-19T00:00:00+05:30", doc_id="N-99")
+    learned = problem("2026-11-12T00:00:00+05:30", "2026-11-19T00:00:00+05:30", kind="belief", sources=["N-99"])
+    assert "staff note" in label(during, R118) and "on 8 Dec 2026, inside those dates" in label(during, R118)
+    assert applies(during, R118) and not applies(before, R118) and not applies(learned, R118)
+    by_item = Memory(text="Hub 7 scale read low", date="2026-11-12T00:00:00+05:30", until="2026-11-19T00:00:00+05:30", doc_id="N-99")
+    assert not applies(by_item, R118)  # found by searching for the item, so the place is only in the words
+    one_day = Memory(text="New driver", place="Van 6", date="2026-12-02T10:00:00+05:30", doc_id="N-98")
+    assert applies(one_day, R118) and "inside" not in label(one_day, R118)  # one event has no period to compare with
+
+
+def test_memories_about_other_returns_say_so():
+    other = label(Memory(text="The power bank is present", date="2026-12-11T14:07:00+05:30", doc_id="R-121-decision-1"), R118)
+    assert "another return, R-121" in other and "not this parcel" in other
+
+
+def test_dates_from_memory_are_read_in_indian_time(hindsight_server):
+    hindsight_server.results = [{"id": "1", "text": "Scale low", "type": "world", "document_id": "L-01",
+                                 "occurred_start": "2026-12-02T18:30:00+00:00", "occurred_end": "2026-12-15T18:30:00+00:00"}]
+    found = run(hindsight_server, lambda m: m.about_case(R118))[0]
+    assert found.date.startswith("2026-12-03") and found.until.startswith("2026-12-16") and found.place
+
+
+def test_another_parcels_check_is_kept_only_for_the_same_serial_number():
+    serial = R118["journey"]["warehouse"]["serial_received"]
+    same = Memory(text=f"Serial {serial} came back before", doc_id="R-096-decision-1")
+    unrelated = Memory(text="The phone is present", doc_id="R-121-decision-1")
+    note = Memory(text="Same dead phone from two accounts", doc_id="N-14")
+    assert about_same_item([same, unrelated, note], serial) == [same, note]
+    assert about_same_item([same, unrelated, note], None) == [note]
 
 
 def test_a_search_that_fails_once_is_asked_again(monkeypatch):

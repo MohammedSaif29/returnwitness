@@ -28,11 +28,13 @@ def fixed_rule(case):
 def main():
     past, notes = load("data/past_returns.json"), load("data/notes.json")
     live, unseen = load("data/live_demo_note.json"), load("data/unseen_returns.json")
-    has_answers = (ROOT / "answers_SECRET/unseen_answers.json").exists()
-    answers = load("answers_SECRET/unseen_answers.json") if has_answers else {}
-    everyone = past + unseen
+    fresh = load("data/fresh_returns.json")
+    tests = {"unseen": unseen, "fresh": fresh}
+    has_answers = all((ROOT / f"answers_SECRET/{n}_answers.json").exists() for n in tests)
+    answers = {n: load(f"answers_SECRET/{n}_answers.json") for n in tests} if has_answers else {}
+    everyone = past + unseen + fresh
 
-    assert (len(past), len(notes), len(unseen)) == (40, 15, 10), "wrong number of records"
+    assert (len(past), len(notes), len(unseen), len(fresh)) == (40, 15, 10, 10), "wrong number of records"
     for field in ("case_id", "order_id", "customer"):
         values = [c[field] for c in everyone]
         assert len(values) == len(set(values)), f"duplicate {field}"
@@ -41,6 +43,9 @@ def main():
 
     for c in everyone:
         j = c["journey"]
+        wh, note = j["warehouse"], j["warehouse"]["inspection_note"].lower()
+        if "serial is different" in note or "serial does not match" in note:
+            assert wh["serial_received"] != wh["serial_shipped"], f"{c['case_id']}: the note says the serial is different, the record says it is the same"
         times = [j[s]["at"] for s in ("packed", "delivered", "picked_up", "hub", "warehouse") if j[s]["at"]]
         for later in ("decision", "outcome"):
             if c.get(later):
@@ -56,15 +61,16 @@ def main():
     assert all(190 <= light(c) <= 210 and c["outcome"] is None for c in affected), "demo weights are wrong"
     assert all(abs(light(c)) <= 10 for c in hub7 if c not in affected), "Hub 7 was already off before 3 December"
 
-    public = json.dumps([past, notes, unseen], ensure_ascii=False).lower()
+    public = json.dumps([past, notes, unseen, fresh], ensure_ascii=False).lower()
     for leak in ("scale_error", "200 g low", "scale replaced", "bad scale", "faulty scale", "trap:"):
         assert leak not in public, f"answer leaked into the data: {leak}"
     assert live["text"].lower() not in public and live["note_id"].lower() not in public, "live note is in the preloaded notes"
-    assert all("decision" not in c for c in unseen), "an unseen return already has a decision"
+    assert all("decision" not in c for c in unseen + fresh), "an unseen return already has a decision"
 
     if has_answers:
-        assert set(answers) == {c["case_id"] for c in unseen}, "answers do not match the unseen returns"
-        assert all(a["status"] in STATUSES and a["cause"] in CAUSES for a in answers.values())
+        for name, cases in tests.items():
+            assert set(answers[name]) == {c["case_id"] for c in cases}, f"answers do not match the {name} returns"
+            assert all(a["status"] in STATUSES and a["cause"] in CAUSES for a in answers[name].values())
 
     changed = sum(1 for c in past if c["outcome"] and c["outcome"]["status"] != c["decision"]["status"])
     print("All checks passed.")
@@ -72,8 +78,9 @@ def main():
           f"{sum(1 for c in past if not c['outcome'])} still open")
     print(f"Returns the live note should reopen: {', '.join(c['case_id'] for c in affected)}")
     if has_answers:
-        right = sum(fixed_rule(c) == answers[c["case_id"]]["status"] for c in unseen)
-        print(f"A simple fixed rule gets {right} of {len(unseen)} unseen returns right. Your agent has to beat that.")
+        for name, cases in tests.items():
+            right = sum(fixed_rule(c) == answers[name][c["case_id"]]["status"] for c in cases)
+            print(f"A simple fixed rule gets {right} of {len(cases)} {name} returns right. Your agent has to beat that.")
     else:
         print("Secret answers are not in this copy, so the fixed-rule score was skipped.")
 
