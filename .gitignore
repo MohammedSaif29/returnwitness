@@ -8,7 +8,7 @@ web/dist/
 web/site/
 var/
 
-# Remove the next line after the final test, so judges can see the answers.
+# The right answers for the test returns. Kept out of the repository so the agent is never tuned to them.
 answers_SECRET/
 
 # The team's own notes and drafts

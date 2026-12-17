@@ -40,11 +40,14 @@ export function sourceWords(memory: Memory, notes: Note[]): string {
   const note = notes.find((n) => n.note_id === id);
   if (note) return `Staff note from ${note.author}, ${day(note.at)}`;
   const match = id.match(/^([RU]-\d+)-(decision|outcome)/);
-  if (match) return `${match[2] === "outcome" ? "Final result" : "Earlier decision"}, return ${match[1]}, ${day(memory.date)}`;
+  if (match) {
+    const kind = match[2] === "outcome" ? "Final result" : id.endsWith("-approved") ? "Approved decision" : "Earlier decision";
+    return `${kind}, return ${match[1]}, ${day(memory.date)}`;
+  }
   return day(memory.date);
 }
 
-/** The answer to show. A closed return shows what was finally proved. */
+/** The answer to show. A closed return shows its final answer. */
 export function shown(c: ReturnCase, memoryOn: boolean): Pick<Verdict, "status" | "cause"> | null {
   if (!memoryOn) return c.without_memory;
   return c.outcome ?? c.current;

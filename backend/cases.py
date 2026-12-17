@@ -137,6 +137,20 @@ def outcome_document(case: dict, outcome: dict) -> Document:
     )
 
 
+def approval_document(case: dict, outcome: dict, number: int) -> Document:
+    """A person approved a decision. That is not proof, so it is stored like a decision and can still be corrected."""
+    return Document(
+        doc_id=f"{case['case_id']}-decision-{number}-approved",
+        at=outcome["at"],
+        context="A person approved a decision about a return. It is not proved yet, so a later note can still change it.",
+        text=(f"Approved decision for return {case['case_id']} ({case['product']}, {', '.join(places(case))}; "
+              f"packed {day(case['journey']['packed']['at'])}, at the hub {day(case['journey']['hub']['at'])}) "
+              f"on {day(outcome['at'])}: {outcome['status']}, cause: {outcome['cause']}. "
+              f"What the person decided: {outcome['how_we_know']}"),
+        tags=[tag(p) for p in places(case)],
+    )
+
+
 def note_document(note: dict) -> Document:
     return Document(
         doc_id=note["note_id"],

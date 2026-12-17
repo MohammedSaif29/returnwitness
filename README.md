@@ -57,9 +57,9 @@ flowchart LR
 ```
 
 - **Plain code** compares serial numbers, seals, weights and dates. The model never does arithmetic.
-- **Hindsight** stores decisions, final results and staff notes, and forms beliefs about each hub, table and van.
+- **Hindsight** stores decisions, approvals, final results and staff notes, and forms beliefs about each hub, table and van.
 - **Groq** (`openai/gpt-oss-120b`) judges a return and reads staff notes, including Hindi and English mixed.
-- **A small decision record** (SQLite) lists which evidence each decision used, so no affected return is missed.
+- **A small decision record** (SQLite) lists which evidence each decision used, so the app can find the decisions that trusted a faulty measurement.
 - **Proof cannot be invented.** The model points to numbered memories, and the app copies the text from memory.
 
 More detail: [How we use Hindsight](docs/HINDSIGHT.md).
@@ -91,7 +91,7 @@ agent, with a black banner that says so. Use it to work on the screen, not for j
 ```bash
 python -m pytest                 # the app's own tests, no keys needed
 python tools/check_data.py       # checks the sample data
-python -m backend.score fresh    # memory off against memory on, needs keys and the secret answers
+python -m backend.score fresh    # memory off against memory on, needs keys and the right answers, which the team keeps private
 ```
 
 ### Our real scores, including the bad ones
@@ -120,7 +120,7 @@ blamed the warehouse again for a box that was complete when it was packed in Dec
 decisions, and memory found one more correct cause.
 
 One miss was our own bug. Hindsight had found the note about the scale, but routine notes had pushed it off the end of
-our list. We fixed that afterwards and left the score as it was. All answers are in `results/`.
+our list. We fixed that afterwards and left the score as it was. The agent's answers from every run are in `results/`.
 
 **Where memory clearly wins** is when the truth arrives late. In the recorded run on our website, the agent reopens
 three old decisions because of one note and gets all three right. With memory off it got none of them right, and in an
@@ -131,7 +131,11 @@ earlier recording one of three. Without memory, the answer is a guess and can ch
 - All people, companies and returns are made up. See the [data guide](DATA_GUIDE.md).
 - The test returns and the agent were written by the same team, with the same AI coding agent. The fresh returns were
   new to ReturnWitness, but a test written by an outsider would be stronger. Ten returns is also a small test.
-- It only reopens returns that are not settled. A return whose cause was already proved stays closed.
+- A person's approval closes a return, but a later note can still reopen it. Only a return whose cause was proved
+  stays closed.
+- A note is matched to one place. A note about two hubs should be added as two notes.
+- The agent lists the evidence it used itself. If it leaves a measurement out, the decision record cannot find that
+  return, and only Hindsight's search can still connect it.
 - There is no login. Anyone with a shared link can add notes and reset the demo.
 - It works out where a return went wrong. It does not score customers, and it must not refuse a refund by itself.
 

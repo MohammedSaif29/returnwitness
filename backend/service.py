@@ -2,7 +2,7 @@
 import asyncio
 from datetime import datetime, timedelta, timezone
 
-from .cases import date_at, day, decision_document, join, load_json, note_document, outcome_document, places
+from .cases import approval_document, date_at, day, decision_document, join, load_json, note_document, places
 from .config import Settings
 from .ledger import Ledger
 from .schemas import AppError, NoteFinding, NoteIn
@@ -47,7 +47,8 @@ class ReturnWitness:
             state = "closed" if outcome else "open"
         return {**{k: case[k] for k in ("case_id", "order_id", "customer", "area", "product",
                                         "standard_weight_g", "customer_reason", "journey")},
-                "state": state, "current": current, "history": decisions, "outcome": outcome,
+                # A reopened approval is being looked at again, so its old final answer is not shown.
+                "state": state, "current": current, "history": decisions, "outcome": outcome if state == "closed" else None,
                 "reopened_by": note_id,
                 "without_memory": (self.ledger.without_memory() if without is None else without).get(case_id)}
 
@@ -103,7 +104,10 @@ class ReturnWitness:
             return self.view(case_id)
 
     async def approve(self, case_id: str, approved: bool) -> dict:
-        """A person has the last word. Their answer is remembered too."""
+        """A person has the last word. Their answer is remembered too.
+
+        An approval is not proof. It closes the return, but a later note can still reopen it.
+        """
         async with self.changing:
             view = self.view(case_id)
             if view["state"] != "review":
@@ -118,8 +122,9 @@ class ReturnWitness:
             final = current if approved else earlier[-1]
             outcome = {"at": self.now(), "status": final["status"], "cause": final["cause"],
                        "how_we_know": (f"A person checked and approved the new decision. {current['why']}" if approved else
-                                       f"A person checked the new decision and kept the earlier one. {final['why']}")}
-            await self.remember(outcome_document(self.case(case_id), outcome))
+                                       f"A person checked the new decision and kept the earlier one. {final['why']}"),
+                       "proved": False}
+            await self.remember(approval_document(self.case(case_id), outcome, current["number"]))
             self.ledger.review(case_id, current["number"], approved)
             self.ledger.set_outcome(case_id, outcome)
             return self.view(case_id)
@@ -152,9 +157,12 @@ class ReturnWitness:
         dates = f"{start} to {end}" if start and end else f"from {start}" if start else f"until {end}" if end else "no dates given"
         return f"{finding.place}, {dates}"
 
+    def settled(self) -> set[str]:
+        """Returns whose cause was proved. A person's approval alone does not settle a return."""
+        return {case_id for case_id, outcome in self.ledger.outcomes().items() if outcome.get("proved", True)}
+
     def count_open(self) -> int:
-        settled = self.ledger.outcomes()
-        return len({d["case_id"] for d in self.ledger.decisions() if d["review"] != "rejected"} - set(settled))
+        return len({d["case_id"] for d in self.ledger.decisions() if d["review"] != "rejected"} - self.settled())
 
     @staticmethod
     def read_time(value: str | None) -> str:
@@ -178,11 +186,11 @@ class ReturnWitness:
         weight_key = {"Hub": f"hub_weight:{place}", "Table": f"packed_weight:{place}"}.get(place.split()[0])
         measured = finding.problem == "wrong_measurement" and weight_key is not None
         remembered = await self.memory.decisions_at(place, "a recorded weight" if measured else "what happened")
-        outcomes, affected = self.ledger.outcomes(), []
+        settled, affected = self.settled(), []
         for case_id, case in self.cases.items():
             decisions = [d for d in self.ledger.decisions(case_id) if d["review"] != "rejected"]
             at = date_at(case, place)
-            if not decisions or case_id in outcomes or at is None:
+            if not decisions or case_id in settled or at is None:
                 continue
             if not (finding.from_date or at) <= at <= (finding.to_date or at):
                 continue

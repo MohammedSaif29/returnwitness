@@ -50,8 +50,8 @@ Hindsight writes them. About one save in four left the date fields empty and had
 ## How it corrects itself
 
 1. The note is saved to Hindsight.
-2. We collect the decisions that relied on that place during those dates. The decision record guarantees the
-   complete list, and Hindsight adds decisions it connects to the same place.
+2. We collect the decisions that relied on that place during those dates. The decision record lists each decision that
+   used the faulty measurement, and Hindsight adds decisions it connects to the same place.
 3. Each return is judged again with the new memory.
 4. The new decision is saved next to the old one, and the person's final answer is saved too.
 
@@ -64,7 +64,7 @@ it sees what Hindsight remembers. `python -m backend.score` does the same for 10
 
 **Why not just a database?** A database can list returns weighed at Hub 7. It cannot read "purana scale galat tha",
 connect it to a decision from last week, and judge that return again. We use both: a small record for the
-complete list, and Hindsight for the meaning.
+exact list, and Hindsight for the meaning.
 
 **Why not paste all the history into the prompt?** It grows with every return, costs more each time, and hides
 the one note that matters. Recall sends only what concerns this parcel.

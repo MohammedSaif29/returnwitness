@@ -85,6 +85,21 @@ def test_a_new_return_is_reopened_too(web):
     assert web.post("/api/cases/U-01/check", json={"use_memory": True}).json()["current"]["status"] == "genuine"
 
 
+def test_an_approved_return_can_still_be_corrected(web, service):
+    """A person's approval is not proof. A later note can still reopen the return."""
+    web.post("/api/cases/U-01/check", json={"use_memory": True})
+    approved = web.post("/api/cases/U-01/approve", json={"approved": True}).json()
+    assert approved["state"] == "closed" and approved["current"]["status"] == "suspicious"
+    saved = [d for d in service.ledger.practice_documents() if d.doc_id.startswith("U-01-")]
+    assert [d.doc_id for d in saved] == ["U-01-decision-1", "U-01-decision-1-approved"]
+    assert "not proved yet" in saved[1].context
+
+    assert "U-01" in add_demo_note(web)["reopened"]
+    reopened = cases(web)["U-01"]
+    assert reopened["state"] == "reopened" and reopened["outcome"] is None  # the old answer is not shown as final
+    assert web.post("/api/cases/U-01/check", json={"use_memory": True}).json()["current"]["status"] == "genuine"
+
+
 def test_settled_returns_and_other_dates_stay_closed(service):
     finding = NoteFinding(affects_past_decisions=True, place="Hub 7", problem="wrong_measurement")
     found = asyncio.run(service.find_affected(finding))

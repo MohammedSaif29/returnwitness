@@ -39,7 +39,7 @@ export const scenes: Scene[] = [
     stop: "Evidence", ms: 8500,
     title: "It follows the evidence back.",
     text: "Only decisions that trusted the Hub 7 scale on those days are reopened. Everything else is left alone.",
-    tool: "Hindsight: recall", toolText: "Finds what we know about that place. A decision record makes sure none is missed.",
+    tool: "Hindsight: recall", toolText: "Finds what we know about that place. A decision record lists the ones that used it.",
     picture: "Red threads run from the note to three returns. Three other returns are not touched.",
   },
   {
