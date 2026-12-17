@@ -12,6 +12,10 @@ When new information proves that evidence wrong, it reopens the affected returns
 
 ![Two customers are cleared. The third stays suspicious, because the serial number is also wrong.](docs/images/correction.png)
 
+**Same return, same model, same rules. Only the memory is different:**
+
+![Asha's return: suspicious with memory off, genuine with memory on](docs/images/before-after-asha.png)
+
 ## See it
 
 | | |
@@ -52,7 +56,7 @@ flowchart LR
   P --> H
 ```
 
-- **Plain code** compares serial numbers, seals and weights. The model never does arithmetic.
+- **Plain code** compares serial numbers, seals, weights and dates. The model never does arithmetic.
 - **Hindsight** stores decisions, final results and staff notes, and forms beliefs about each hub, table and van.
 - **Groq** (`openai/gpt-oss-120b`) judges a return and reads staff notes, including Hindi and English mixed.
 - **A small decision record** (SQLite) lists which evidence each decision used, so no affected return is missed.
@@ -87,7 +91,7 @@ agent, with a black banner that says so. Use it to work on the screen, not for j
 ```bash
 python -m pytest                 # the app's own tests, no keys needed
 python tools/check_data.py       # checks the sample data
-python -m backend.score          # memory off against memory on, needs keys and the secret answers
+python -m backend.score fresh    # memory off against memory on, needs keys and the secret answers
 ```
 
 The latest score is saved in `results/score.json`.
@@ -137,5 +141,5 @@ returns written by the testing member.
 
 ---
 
-Built by a team of six for HackwithHyderabad 4.0, with Hindsight, Groq, Python and React. We used an AI coding agent
+Built with [Hindsight](https://github.com/vectorize-io/hindsight), Groq, Python and React. We used an AI coding agent
 while building it.

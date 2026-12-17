@@ -5,6 +5,7 @@ recall  : find what we know about the places a parcel passed through
 delete  : only used to reset the demo
 """
 import asyncio
+import re
 
 from hindsight_client import Hindsight
 
@@ -23,7 +24,7 @@ OBSERVATIONS_MISSION = (
     "Update a belief when later evidence contradicts it, and keep the dates."
 )
 
-
+DATES = re.compile(r"(\d{4}-\d\d-\d\d) to (\d{4}-\d\d-\d\d)")
 SEARCH_SECONDS = 15  # a search normally takes about two seconds
 
 
@@ -93,8 +94,7 @@ class HindsightMemory:
                 if last_try or getattr(error, "status", None) in (401, 402, 403, 404):
                     raise explain(error) from error
         facts = response.source_facts or {}
-        return [Memory(text=r.text, date=in_india(r.occurred_start or r.mentioned_at), until=in_india(r.occurred_end),
-                       doc_id=r.document_id, place=place,
+        return [Memory(text=r.text, **dates(r), doc_id=r.document_id, place=place,
                        kind="belief" if r.type == "observation" else "fact", supported_by=r.proof_count,
                        sources=sorted({facts[i].document_id for i in r.source_fact_ids or []
                                        if i in facts and facts[i].document_id}))
@@ -123,7 +123,9 @@ class HindsightMemory:
         about_item = [m for m in about_same_item(about_item, serial) if applies(m, case)]
         # What staff wrote about a place comes first. It is the most direct evidence, and there is little of it.
         notes = [[m for m in group if from_note(m)] for group in proved[::2]]
-        first = merge(notes, case["case_id"], limit=8)
+        # A problem on the parcel's own day goes to the very top, so routine notes can never push it off the list.
+        same_day = [m for group in notes for m in group if period(m)]
+        first = same_day + merge(notes, case["case_id"], limit=8)
         rest = merge([*proved[::2], about_item, *proved[1::2]], case["case_id"])
         found = merge([first + rest], case["case_id"])
         return [m.model_copy(update={"label": label(m, case)}) for m in found]
@@ -147,6 +149,14 @@ class HindsightMemory:
             except Exception as error:
                 if getattr(error, "status", None) != 404:  # already gone is fine
                     raise explain(error) from error
+
+
+def dates(result) -> dict:
+    """When it happened. Hindsight sometimes leaves the date fields empty and only writes the dates in the text."""
+    written = None if result.occurred_start else DATES.search(result.text)
+    if written:
+        return {"date": f"{written[1]}T00:00:00+05:30", "until": f"{written[2]}T00:00:00+05:30"}
+    return {"date": in_india(result.occurred_start or result.mentioned_at), "until": in_india(result.occurred_end)}
 
 
 def came_from(memory: Memory) -> list[str]:

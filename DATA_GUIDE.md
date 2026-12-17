@@ -9,8 +9,9 @@ All people, companies, products and serial numbers here are made up.
 | `data/past_returns.json` | 40 past returns with the decision made at the time, and what turned out to be true | Yes |
 | `data/notes.json` | 15 staff notes, one in Hinglish | Yes |
 | `data/live_demo_note.json` | The Hub 7 scale note, typed in during the demo | **No** |
-| `data/unseen_returns.json` | 10 new returns for testing | **No** |
-| `answers_SECRET/` | Answers to those 10 returns | **No.** Data and testing member only |
+| `data/unseen_returns.json` | 10 returns for testing. We looked at the results while building | **No** |
+| `data/fresh_returns.json` | 10 more, written after the agent's rules were final and scored once | **No** |
+| `answers_SECRET/` | Answers to those 20 returns. Not in this repository | **No** |
 
 ## What a return looks like
 
@@ -53,11 +54,11 @@ All people, companies, products and serial numbers here are made up.
 - Test memory off and memory on with the same model and the same returns.
 - Report the real score, including the misses.
 
-## Extra test returns (the testing member)
+## Two sets of test returns
 
-Write at least 5 more in `data/extra_returns.json`, in the same shape as `unseen_returns.json`, with numbers from
-U-11 up. Put the answers in `answers_SECRET/extra_answers.json`. Do not show them to anyone building the agent,
-including an AI assistant. The scoring script picks them up by itself.
+The first 10 stopped being a blind test once we had read the agent's mistakes on them and changed its rules. So we
+wrote 10 more, saved them in this repository, and only then ran the agent on them. They were written by the same team,
+with the same AI coding agent, so they are new to ReturnWitness but not fully independent.
 
 ## Check the data after any change
 

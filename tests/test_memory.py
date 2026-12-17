@@ -85,6 +85,18 @@ def test_code_checks_whether_an_old_problem_covered_this_parcel():
     assert applies(one_day, R118) and "inside" not in label(one_day, R118)  # one event has no period to compare with
 
 
+def test_a_problem_on_the_parcels_own_day_comes_before_other_notes(hindsight_server):
+    # Ten routine notes once pushed the scale note off the end of the list, so the agent never saw it.
+    noise = [{"id": str(i), "text": f"Routine note number {i}", "type": "world", "document_id": f"N-{i}",
+              "occurred_start": "2026-12-07T09:00:00+05:30"} for i in range(10)]
+    hindsight_server.results = [*noise, {
+        "id": "x", "text": "Hub 7 scale read low", "type": "world", "document_id": "L-01",
+        "occurred_start": "2026-12-02T18:30:00+00:00", "occurred_end": "2026-12-16T18:29:59+00:00"}]
+    found = run(hindsight_server, lambda m: m.about_case({**R118, "journey": {**R118["journey"],
+                "packed": {**R118["journey"]["packed"], "at": "2026-12-04T11:00:00+05:30"}}}))
+    assert found[0].doc_id == "L-01"
+
+
 def test_memories_about_other_returns_say_so():
     other = label(Memory(text="The power bank is present", date="2026-12-11T14:07:00+05:30", doc_id="R-121-decision-1"), R118)
     assert "another return, R-121" in other and "not this parcel" in other
@@ -95,6 +107,15 @@ def test_dates_from_memory_are_read_in_indian_time(hindsight_server):
                                  "occurred_start": "2026-12-02T18:30:00+00:00", "occurred_end": "2026-12-15T18:30:00+00:00"}]
     found = run(hindsight_server, lambda m: m.about_case(R118))[0]
     assert found.date.startswith("2026-12-03") and found.until.startswith("2026-12-16") and found.place
+
+
+def test_dates_are_read_from_the_words_when_the_date_fields_are_empty(hindsight_server):
+    # Seen with the real service: about one save in four came back like this.
+    hindsight_server.results = [{"id": "1", "type": "world", "document_id": "L-01", "occurred_start": None, "occurred_end": None,
+                                 "mentioned_at": "2026-12-17T03:40:00+00:00",
+                                 "text": "The old scale read 200 g low. | When: 2026-12-03 to 2026-12-16 | Where: Hub 7"}]
+    found = run(hindsight_server, lambda m: m.about_case(R118))[0]
+    assert found.date[:10] == "2026-12-03" and found.until[:10] == "2026-12-16" and "inside those dates" in found.label
 
 
 def test_another_parcels_check_is_kept_only_for_the_same_serial_number():

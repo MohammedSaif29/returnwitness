@@ -1,0 +1,383 @@
+{
+  "at": "2026-12-17T12:04:05",
+  "model": "openai/gpt-oss-120b",
+  "memory_off": {
+    "status_right": 7,
+    "cause_right": 6,
+    "out_of": 10,
+    "missed": [
+      "F-02",
+      "F-03",
+      "F-10"
+    ]
+  },
+  "memory_on": {
+    "status_right": 7,
+    "cause_right": 7,
+    "out_of": 10,
+    "missed": [
+      "F-03",
+      "F-05",
+      "F-10"
+    ]
+  },
+  "answers_given": {
+    "memory_off": {
+      "F-01": {
+        "status": "genuine",
+        "cause": "scale_error",
+        "why": "Hub weight is far lower than packed weight and expected box weight, while seal and serial are unchanged and the trimmer is present.",
+        "evidence_used": [
+          "packed_weight:Table 1",
+          "hub_weight:Hub 7",
+          "seal",
+          "serial",
+          "inspection"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "F-02": {
+        "status": "suspicious",
+        "cause": "customer",
+        "why": "The hub weight is 198 g lighter than the packed weight, indicating items were removed before pickup. The seal never changed, so only the customer could have taken them.",
+        "evidence_used": [
+          "packed_weight:Table 2",
+          "hub_weight:Hub 7",
+          "seal"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "F-03": {
+        "status": "suspicious",
+        "cause": "customer",
+        "why": "The parcel lost 201 g between packing and hub weighing. The unchanged seal means the loss occurred before pickup, i.e., by the customer.",
+        "evidence_used": [
+          "packed_weight:Table 3",
+          "hub_weight:Hub 7",
+          "seal"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "F-04": {
+        "status": "suspicious",
+        "cause": "customer",
+        "why": "The charger is missing but the seal never changed, so it was removed while the customer had the box. The hub weight is far lighter than the packed weight, confirming loss before pickup.",
+        "evidence_used": [
+          "packed_weight:Table 1",
+          "hub_weight:Hub 7",
+          "seal",
+          "inspection"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "F-05": {
+        "status": "suspicious",
+        "cause": "customer",
+        "why": "Weight 83 g lighter and charger missing; seal unchanged, so removal occurred before pickup.",
+        "evidence_used": [
+          "packed_weight:Table 3",
+          "hub_weight:Hub 7",
+          "seal",
+          "inspection"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "F-06": {
+        "status": "suspicious",
+        "cause": "customer",
+        "why": "Serial number differs and seal unchanged, indicating the item was swapped before pickup, i.e., by the customer.",
+        "evidence_used": [
+          "serial",
+          "seal",
+          "packed_weight:Table 2",
+          "hub_weight:Hub 9",
+          "inspection"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "F-07": {
+        "status": "genuine",
+        "cause": "courier",
+        "why": "Seal changed after pickup and charger missing, weight loss matches charger weight, indicating removal during courier handling.",
+        "evidence_used": [
+          "packed_weight:Table 1",
+          "hub_weight:Hub 3",
+          "seal",
+          "inspection"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "F-08": {
+        "status": "genuine",
+        "cause": "scale_error",
+        "why": "Weight differs by 2 g, likely a scale variance. No other issues found.",
+        "evidence_used": [
+          "packed_weight:Table 3",
+          "hub_weight:Hub 3"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "F-09": {
+        "status": "genuine",
+        "cause": "warehouse",
+        "why": "The parcel was 83 g under the expected weight when packed, showing the charger was missing before shipping. The customer’s report matches this, so they are not at fault.",
+        "evidence_used": [
+          "packed_weight:Table 2",
+          "inspection"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "F-10": {
+        "status": "suspicious",
+        "cause": "customer",
+        "why": "Adapter missing and hub weight 78 g lighter than packed, indicating it was removed while with the customer.",
+        "evidence_used": [
+          "packed_weight:Table 1",
+          "hub_weight:Hub 9",
+          "inspection"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      }
+    },
+    "memory_on": {
+      "F-01": {
+        "status": "genuine",
+        "cause": "scale_error",
+        "why": "Hub 7 scale was known to read about 200 g low on 5 Dec 2026, matching the 202 g loss. Seal and serial were unchanged, so the customer did not remove anything.",
+        "evidence_used": [
+          "packed_weight:Table 1",
+          "hub_weight:Hub 7",
+          "seal",
+          "serial",
+          "inspection"
+        ],
+        "proof": [
+          {
+            "text": "Old weighing scale in Hub 7 read 200 g low, confirmed by 1 kg test weight showing 800 g. | When: 2026-12-03 to 2026-12-16 | Where: Hub 7",
+            "date": "2026-12-03T00:00:00.010000+05:30",
+            "until": "2026-12-16T23:59:59.010000+05:30",
+            "place": "Hub 7",
+            "label": "staff note; 3 Dec 2026 to 16 Dec 2026; this parcel was at Hub 7 on 5 Dec 2026, inside those dates",
+            "doc_id": "L-01",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          }
+        ],
+        "model": "openai/gpt-oss-120b"
+      },
+      "F-02": {
+        "status": "genuine",
+        "cause": "scale_error",
+        "why": "Hub 7 scale was known to read about 200 g low, matching the 198 g loss; the tablet was present and the seal unchanged, so the customer did nothing wrong.",
+        "evidence_used": [
+          "packed_weight:Table 2",
+          "hub_weight:Hub 7",
+          "seal",
+          "serial",
+          "inspection"
+        ],
+        "proof": [
+          {
+            "text": "Old weighing scale in Hub 7 read 200 g low, confirmed by 1 kg test weight showing 800 g. | When: 2026-12-03 to 2026-12-16 | Where: Hub 7",
+            "date": "2026-12-03T00:00:00.010000+05:30",
+            "until": "2026-12-16T23:59:59.010000+05:30",
+            "place": "Hub 7",
+            "label": "staff note; 3 Dec 2026 to 16 Dec 2026; this parcel was at Hub 7 on 11 Dec 2026, inside those dates",
+            "doc_id": "L-01",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          }
+        ],
+        "model": "openai/gpt-oss-120b"
+      },
+      "F-03": {
+        "status": "suspicious",
+        "cause": "customer",
+        "why": "Parcel weighed 201 g lighter at the hub while the seal was unchanged, indicating something was removed before pickup. The missing weight matches the outer box, suggesting the customer removed it.",
+        "evidence_used": [
+          "packed_weight:Table 3",
+          "hub_weight:Hub 7",
+          "seal",
+          "inspection"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "F-04": {
+        "status": "suspicious",
+        "cause": "customer",
+        "why": "Seal unchanged, so after sealing nothing was opened; the charger was missing, meaning it was removed before pickup, i.e., by the customer.",
+        "evidence_used": [
+          "packed_weight:Table 1",
+          "hub_weight:Hub 7",
+          "seal",
+          "serial",
+          "inspection"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "F-05": {
+        "status": "genuine",
+        "cause": "scale_error",
+        "why": "Packed weight matched a full box but hub weight was 83 g lighter, showing the packing scale mis‑recorded the weight.",
+        "evidence_used": [
+          "packed_weight:Table 3",
+          "hub_weight:Hub 7",
+          "seal",
+          "inspection"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "F-06": {
+        "status": "suspicious",
+        "cause": "customer",
+        "why": "The returned earbuds have a different serial number than the one we shipped. The seal was unchanged, so the swap must have occurred before the customer sealed the parcel.",
+        "evidence_used": [
+          "serial",
+          "seal",
+          "packed_weight:Table 2",
+          "hub_weight:Hub 9"
+        ],
+        "proof": [],
+        "model": "openai/gpt-oss-120b"
+      },
+      "F-07": {
+        "status": "genuine",
+        "cause": "courier",
+        "why": "Seal changed after pickup and the hub weight is 83 g lighter, showing the charger was removed. This points to a courier error.",
+        "evidence_used": [
+          "packed_weight:Table 1",
+          "hub_weight:Hub 3",
+          "seal",
+          "inspection"
+        ],
+        "proof": [
+          {
+            "text": "Hub 3 scale checked with test weights and found correct to within 2 g. | When: 2026-11-25 | Where: Hub 3 | Involving: Maintenance",
+            "date": "2026-11-25T11:20:00+05:30",
+            "until": "2026-11-25T11:20:00+05:30",
+            "place": "Hub 3",
+            "label": "staff note; 25 Nov 2026",
+            "doc_id": "N-08",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          }
+        ],
+        "model": "openai/gpt-oss-120b"
+      },
+      "F-08": {
+        "status": "genuine",
+        "cause": "none",
+        "why": "Weight difference is within the hub scale tolerance. The item was complete, unused, and matched the original serial number.",
+        "evidence_used": [
+          "packed_weight:Table 3",
+          "hub_weight:Hub 3"
+        ],
+        "proof": [
+          {
+            "text": "Hub 3 scale checked with test weights and found correct to within 2 g. | When: 2026-11-25 | Where: Hub 3 | Involving: Maintenance",
+            "date": "2026-11-25T11:20:00+05:30",
+            "until": "2026-11-25T11:20:00+05:30",
+            "place": "Hub 3",
+            "label": "staff note; 25 Nov 2026",
+            "doc_id": "N-08",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          }
+        ],
+        "model": "openai/gpt-oss-120b"
+      },
+      "F-09": {
+        "status": "genuine",
+        "cause": "warehouse",
+        "why": "The parcel weighed 83 g less than a complete box when packed, showing the charger was missing from the start. The seal never changed, so the omission occurred before pickup.",
+        "evidence_used": [
+          "packed_weight:Table 2",
+          "hub_weight:Hub 3",
+          "seal",
+          "serial",
+          "inspection"
+        ],
+        "proof": [
+          {
+            "text": "Table 2 naye log charger daalna bhool rahe the from 2026-11-12 to 2026-11-19; all old Table 2 charger complaints were closed and chargers sent to customers on 2026-11-28.",
+            "date": "2026-11-12T00:00:00+05:30",
+            "until": "2026-11-28T00:00:00+05:30",
+            "place": "Table 2",
+            "label": "learned belief; staff note; 12 Nov 2026 to 28 Nov 2026; this parcel was at Table 2 on 16 Nov 2026, inside those dates",
+            "doc_id": null,
+            "kind": "belief",
+            "supported_by": 2,
+            "sources": [
+              "N-06",
+              "N-09"
+            ]
+          },
+          {
+            "text": "Table 2 par naye log charger daalna bhool rahe the. | When: 2026-11-12 to 2026-11-19 | Where: Table 2 | Involving: Packing supervisor, naye log",
+            "date": "2026-11-12T00:00:00+05:30",
+            "until": "2026-11-19T00:00:00+05:30",
+            "place": "Table 2",
+            "label": "staff note; 12 Nov 2026 to 19 Nov 2026; this parcel was at Table 2 on 16 Nov 2026, inside those dates",
+            "doc_id": "N-06",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          },
+          {
+            "text": "Hub 3 scale checked with test weights and found correct to within 2 g. | When: 2026-11-25 | Where: Hub 3 | Involving: Maintenance",
+            "date": "2026-11-25T11:20:00+05:30",
+            "until": "2026-11-25T11:20:00+05:30",
+            "place": "Hub 3",
+            "label": "staff note; 25 Nov 2026",
+            "doc_id": "N-08",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          }
+        ],
+        "model": "openai/gpt-oss-120b"
+      },
+      "F-10": {
+        "status": "suspicious",
+        "cause": "customer",
+        "why": "Adapter missing and the hub weight is 78 g lighter than the packed weight, matching the missing adapter. The box was open until pickup, so the loss most likely occurred while the customer had it.",
+        "evidence_used": [
+          "packed_weight:Table 1",
+          "hub_weight:Hub 9",
+          "inspection"
+        ],
+        "proof": [
+          {
+            "text": "Hub 9 scale checked with test weights and found correct to within 3 g. | When: 2026-12-02 | Where: Hub 9 | Involving: Maintenance",
+            "date": "2026-12-02T00:00:00+05:30",
+            "until": "2026-12-02T00:00:00+05:30",
+            "place": "Hub 9",
+            "label": "staff note; 2 Dec 2026",
+            "doc_id": "N-10",
+            "kind": "fact",
+            "supported_by": null,
+            "sources": []
+          }
+        ],
+        "model": "openai/gpt-oss-120b"
+      }
+    }
+  }
+}

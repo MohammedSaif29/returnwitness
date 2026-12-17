@@ -27,14 +27,21 @@ screen under "What has it learned about".
 
 For every return, we ask two short questions about each place the parcel passed through: was anything there
 faulty, repaired or changed, and what was finally proved about returns that went through it. One more search covers
-the item itself. The agent gets the best 16 matches with their dates.
+the item itself. The agent gets the best 16 matches, each with its dates and where it came from.
 
-Two things are left out. The return's own old decision, and any belief built from it, so the agent judges the return
-fresh instead of copying itself. And, when judging a place, first decisions about other
-returns, because nobody has proved them yet.
+Our code leaves four things out before the model sees anything:
+
+- **The return's own old decision**, and any belief built from it. Otherwise the agent copies itself.
+- **First decisions about other returns**, when judging a place. Nobody has proved them yet.
+- **Problems that were over, or had not started, when this parcel was there.** Hindsight keeps the first and last day
+  of each problem, so our code compares them with the parcel's own dates.
+- **Warehouse checks of other parcels**, unless it is the same item coming back under another order.
 
 We learned this from the first real run. With both questions in one long sentence, the note about the faulty scale
 came 26th in the results and never reached the agent.
+
+The second run taught us the last two rules. We had told the model to check the dates itself. It still blamed a packing
+problem that had ended two weeks before the parcel was packed. Dates are arithmetic, so code does it now.
 
 ## How it corrects itself
 
@@ -47,9 +54,9 @@ came 26th in the results and never reached the agent.
 ## Before and after
 
 The Memory switch asks the same model, with the same rules, about the same return. The only difference is whether
-it sees what Hindsight remembers. `python -m backend.score` does the same for all the unseen returns.
+it sees what Hindsight remembers. `python -m backend.score` does the same for 10 test returns, and `python -m backend.score fresh` for 10 more.
 
-## Questions judges may ask
+## Questions people ask
 
 **Why not just a database?** A database can list returns weighed at Hub 7. It cannot read "purana scale galat tha",
 connect it to a decision from last week, and judge that return again. We use both: a small record for the
