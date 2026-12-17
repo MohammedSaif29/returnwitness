@@ -24,7 +24,7 @@ When new information proves that evidence wrong, it reopens the affected returns
 | **Demo video** | [One minute, with voice](video/story-with-voice.mp4) |
 | **The working app** | [Set it up](#set-it-up) with six commands |
 | **How Hindsight is used** | [How ReturnWitness uses Hindsight](docs/HINDSIGHT.md) |
-| **Our real score** | [First real run](#test-it), including what it got wrong |
+| **Our real scores** | [Every run](#our-real-scores-including-the-bad-ones), including what it got wrong |
 
 The app opens with an animated story that explains the idea in about a minute. Use the arrow keys to move through it.
 **Open the live desk** leads to the working app, where you can watch each backend step as it runs.
@@ -40,7 +40,7 @@ really happened, and says so on the screen. To add your own notes and check othe
 4. Two customers look innocent. The third stays suspicious, because the serial number is also wrong.
 5. Switch memory off, and the same model can only guess. It has no proof to show.
 
-We ran this with the real model on 16 December. Steps 3 and 4 came out right.
+We ran this with the real model on 16 and 17 December. Steps 3 and 4 came out right both times.
 
 ## How it works
 
@@ -94,32 +94,43 @@ python tools/check_data.py       # checks the sample data
 python -m backend.score fresh    # memory off against memory on, needs keys and the secret answers
 ```
 
-The latest score is saved in `results/score.json`.
+### Our real scores, including the bad ones
 
-**First real run, 16 December** (kept in `results/first-run-16-dec.json`):
+Every return is judged twice by the same model with the same rules. Only the memory is different.
 
-| Same 10 unseen returns, same model | Decisions right | Causes right |
-|---|---|---|
-| A simple fixed rule | 5 of 10 | |
-| Agent, memory off | 8 of 10 | 6 of 10 |
-| Agent, memory on | 7 of 10 | 7 of 10 |
+| Test | Fixed rule | Memory off | Memory on |
+|---|---|---|---|
+| 10 returns, 16 December | 5 right | 8 right (6 causes) | 7 right (7 causes) |
+| The same 10, 17 December | 5 right | 8 right (8 causes) | 7 right (7 causes) |
+| **10 fresh returns, 17 December, one run** | 4 right | **7 right (6 causes)** | **7 right (7 causes)** |
 
-Memory did not help the decisions that day. The agent treated old cases as a verdict: the warehouse had forgotten
-chargers before, so it blamed the warehouse again, even for a box that was full when packed. We changed four things:
+One of the first 10 records (U-04) contradicted itself until we corrected it on 17 December, so read the first two rows
+with care.
 
-- Our code now tells the model whether the box was complete when packed.
-- The rules say that other returns are a hint, never proof, and what an unchanged seal means.
-- Staff notes about a place are shown first.
-- The model thinks a little longer before it answers.
+**At first, memory made the agent worse.** The warehouse had forgotten chargers for a week in November, so the agent
+blamed the warehouse again for a box that was complete when it was packed in December. We changed this:
 
-We have seen those 10 returns now, so a new score on them is no longer a blind test. The fair test is the extra
-returns written by the testing member.
+- Our code says whether the box was complete when packed, and what a changed or unchanged seal means.
+- Our code drops a remembered problem if the parcel wasn't there on those days. We had asked the model to check the
+  dates, and it didn't do it reliably.
+- Other returns are marked as other returns, so their warehouse checks are not mistaken for this one's.
+
+**Then we tested on 10 fresh returns.** They were saved in this repository before the agent saw them
+([the commit](https://github.com/MohammedSaif29/returnwitness/commit/aabd651)), and we ran them once. It was a tie on
+decisions, and memory found one more correct cause.
+
+One miss was our own bug. Hindsight had found the note about the scale, but routine notes had pushed it off the end of
+our list. We fixed that afterwards and left the score as it was. All answers are in `results/`.
+
+**Where memory clearly wins** is when the truth arrives late. In the recorded run on our website, the agent reopens
+three old decisions because of one note and gets all three right. With memory off it got none of them right, and in an
+earlier recording one of three. Without memory, the answer is a guess and can change from run to run.
 
 ## What to know before trusting it
 
 - All people, companies and returns are made up. See the [data guide](DATA_GUIDE.md).
-- The first 10 test returns and the agent's rules were written with the same help, so those tests are not fully
-  blind. Extra returns written separately go in `data/extra_returns.json`.
+- The test returns and the agent were written by the same team, with the same AI coding agent. The fresh returns were
+  new to ReturnWitness, but a test written by an outsider would be stronger. Ten returns is also a small test.
 - It only reopens returns that are not settled. A return whose cause was already proved stays closed.
 - There is no login. Anyone with a shared link can add notes and reset the demo.
 - It works out where a return went wrong. It does not score customers, and it must not refuse a refund by itself.

@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-12-16T21:57:01+05:30",
+ "recorded_at": "2026-12-17T12:10:44+05:30",
  "start": {
   "mode": "live",
   "missing_keys": [],
@@ -3444,7 +3444,7 @@
      "warehouse": {
       "at": "2026-12-13T14:48:00+05:30",
       "serial_shipped": "VA14-491176",
-      "serial_received": "VA14-491176",
+      "serial_received": "VA14-338206",
       "inspection_note": "Serial is different from the one we shipped. Corner is dented."
      }
     },
@@ -3850,28 +3850,11 @@
  "beliefs": {
   "Hub 3": [
    {
-    "text": "Seal number was different at pickup compared to Hub 3 on 2026-11-11.",
-    "date": "2026-11-10T18:30:00.040000+00:00",
-    "doc_id": null,
-    "kind": "belief",
-    "supported_by": 1,
-    "sources": [
-     "R-102-decision-1"
-    ]
-   },
-   {
-    "text": "The seal number for Return R-105 differed between pickup and arrival at Hub 3 on 2026-11-14.",
-    "date": "2026-11-13T18:30:00.040000+00:00",
-    "doc_id": null,
-    "kind": "belief",
-    "supported_by": 1,
-    "sources": [
-     "R-105-decision-1"
-    ]
-   },
-   {
     "text": "The seal number for Return R-098 differed between pickup and arrival at Hub 3.",
-    "date": "2026-11-05T18:30:00.040000+00:00",
+    "date": "2026-11-06T00:00:00.040000+05:30",
+    "until": "2026-11-16T23:59:59+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 2,
@@ -3881,8 +3864,37 @@
     ]
    },
    {
+    "text": "The seal number for Return R-105 differed between pickup and arrival at Hub 3 on 2026-11-14.",
+    "date": "2026-11-14T00:00:00.040000+05:30",
+    "until": "2026-11-14T23:59:59.040000+05:30",
+    "place": null,
+    "label": "",
+    "doc_id": null,
+    "kind": "belief",
+    "supported_by": 1,
+    "sources": [
+     "R-105-decision-1"
+    ]
+   },
+   {
+    "text": "Seal number was different at pickup compared to Hub 3 on 2026-11-11.",
+    "date": "2026-11-11T00:00:00.040000+05:30",
+    "until": "2026-11-11T23:59:59.040000+05:30",
+    "place": null,
+    "label": "",
+    "doc_id": null,
+    "kind": "belief",
+    "supported_by": 1,
+    "sources": [
+     "R-102-decision-1"
+    ]
+   },
+   {
     "text": "Pickup seal and hub seal numbers were different.",
-    "date": "2026-11-15T18:30:00+00:00",
+    "date": "2026-11-16T00:00:00+05:30",
+    "until": "2026-11-16T23:59:59+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -3892,7 +3904,10 @@
    },
    {
     "text": "Return R-098 weighed 338 g at Hub 3 on 2026-11-06, which is 141 g lighter than the packed weight.",
-    "date": "2026-11-05T18:30:00.030000+00:00",
+    "date": "2026-11-06T00:00:00.030000+05:30",
+    "until": "2026-11-06T23:59:59.030000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -3901,20 +3916,26 @@
     ]
    },
    {
-    "text": "Return R-105 weighed 352 g at Hub 3 on 2026-11-14, which is 131 g lighter than the packed weight.",
-    "date": "2026-11-13T18:30:00.030000+00:00",
+    "text": "Product weighed 396 g at Hub 3 on 2026-11-25, 1 g lighter than packed weight.",
+    "date": "2026-11-25T00:00:00.030000+05:30",
+    "until": "2026-11-25T23:59:59.030000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
     "sources": [
-     "R-105-decision-1"
+     "R-113-decision-1"
     ]
    }
   ],
   "Hub 7": [
    {
     "text": "Printer and lights at Hub 7 restarted due to a power surge between 2026-12-02 and 2026-12-03.",
-    "date": "2026-12-02T18:30:00.010000+00:00",
+    "date": "2026-12-03T00:00:00.010000+05:30",
+    "until": "2026-12-03T08:20:00.010000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -3924,7 +3945,10 @@
    },
    {
     "text": "A power cut and a power surge occurred at Hub 7 on 2026-12-02, involving the Hub 7 manager.",
-    "date": "2026-12-02T12:30:00+00:00",
+    "date": "2026-12-02T18:00:00+05:30",
+    "until": "2026-12-02T23:59:59+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -3934,7 +3958,10 @@
    },
    {
     "text": "The returns desk decided Return R-121 is suspicious and attributed the cause to the customer due to the 199 g weight discrepancy recorded at Hub 7.",
-    "date": "2026-12-10T18:30:00.070000+00:00",
+    "date": "2026-12-11T00:00:00.070000+05:30",
+    "until": "2026-12-11T23:59:59.070000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -3944,7 +3971,10 @@
    },
    {
     "text": "The returns desk decided R-124 is suspicious and attributed the cause to the customer due to the weight discrepancy at Hub 7 and the mismatched serial number.",
-    "date": "2026-12-11T18:30:00.060000+00:00",
+    "date": "2026-12-12T00:00:00.060000+05:30",
+    "until": "2026-12-12T23:59:59.060000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -3954,7 +3984,10 @@
    },
    {
     "text": "A product weighed 621 g at Hub 7 on 2026-11-16, which is 2 g heavier than packed, with the same seal number as at pickup.",
-    "date": "2026-11-15T18:30:00.030000+00:00",
+    "date": "2026-11-16T00:00:00.030000+05:30",
+    "until": "2026-11-16T23:59:59.030000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -3964,7 +3997,10 @@
    },
    {
     "text": "The returns desk decided the return is suspicious and attributed it to the customer because the parcel was 202 g lighter at Hub 7 on 2026-12-09.",
-    "date": "2026-12-08T18:30:00.060000+00:00",
+    "date": "2026-12-09T00:00:00.060000+05:30",
+    "until": "2026-12-09T23:59:59.060000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -3976,7 +4012,10 @@
   "Hub 9": [
    {
     "text": "CCTV at Hub 9 gate was non-functional from 2026-11-07 to 2026-11-09. (2026-11-05 10:42: Warehouse inspection of R-096 confirmed phone is dead, screen is cracked under film, and serial number is incorrect.) (2026-11-05 10:42: Returns desk decided R-096 is suspicious and attributed cause to customer due to serial number mismatch.) (2026-11-05 10:42: Return R-096 weighed 476 g at Hub 9, 6 g lighter than packed; seal number remained consistent.)",
-    "date": "2026-10-25T18:30:00.010000+00:00",
+    "date": "2026-10-26T00:00:00.010000+05:30",
+    "until": "2026-11-09T00:00:00+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 7,
@@ -3986,18 +4025,11 @@
     ]
    },
    {
-    "text": "Return R-110 weighed 397 g at Hub 9 on 21 Nov 2026; seal number matched pickup.",
-    "date": "2026-11-20T18:30:00.030000+00:00",
-    "doc_id": null,
-    "kind": "belief",
-    "supported_by": 1,
-    "sources": [
-     "R-110-decision-1"
-    ]
-   },
-   {
     "text": "Return R-104 weighed 141 g at Hub 9 on 2026-11-13, 1 g heavier than packed.",
-    "date": "2026-11-12T18:30:00.030000+00:00",
+    "date": "2026-11-13T00:00:00.030000+05:30",
+    "until": "2026-11-13T23:59:59.030000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4006,8 +4038,24 @@
     ]
    },
    {
+    "text": "Return R-110 weighed 397 g at Hub 9 on 21 Nov 2026; seal number matched pickup.",
+    "date": "2026-11-21T00:00:00.030000+05:30",
+    "until": "2026-11-21T23:59:59.030000+05:30",
+    "place": null,
+    "label": "",
+    "doc_id": null,
+    "kind": "belief",
+    "supported_by": 1,
+    "sources": [
+     "R-110-decision-1"
+    ]
+   },
+   {
     "text": "Return R-133 weighed 332 g at Hub 9 on 2026-12-15, with the seal number matching the pickup seal.",
-    "date": "2026-12-14T18:30:00.030000+00:00",
+    "date": "2026-12-15T00:00:00.030000+05:30",
+    "until": "2026-12-15T23:59:59.030000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4017,7 +4065,10 @@
    },
    {
     "text": "Hub 9 scale was found correct to within 3 g on 2026-12-01.",
-    "date": "2026-12-01T18:30:00+00:00",
+    "date": "2026-12-02T00:00:00+05:30",
+    "until": "2026-12-02T00:00:00+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4026,20 +4077,53 @@
     ]
    },
    {
-    "text": "The return weighed 211 g at Hub 9 on 2026-11-18, which is 2 g heavier than the packed weight.",
-    "date": "2026-11-17T18:30:00.030000+00:00",
+    "text": "Warehouse inspection on 22 Nov 2026 confirmed phone serial matches, but charger is missing.",
+    "date": "2026-11-22T00:00:00.040000+05:30",
+    "until": "2026-11-22T23:59:59.040000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
     "sources": [
-     "R-108-decision-1"
+     "R-110-decision-1"
     ]
    }
   ],
   "Table 1": [
    {
     "text": "Warehouse inspection on 2026-11-13 confirmed R-103 is a display dummy with a metal plate inside and no serial number.",
-    "date": "2026-11-12T18:30:00.050000+00:00",
+    "date": "2026-11-13T00:00:00.050000+05:30",
+    "until": "2026-11-23T16:01:00+05:30",
+    "place": null,
+    "label": "",
+    "doc_id": null,
+    "kind": "belief",
+    "supported_by": 2,
+    "sources": [
+     "R-103-decision-1",
+     "R-103-outcome"
+    ]
+   },
+   {
+    "text": "Return R-123 was packed at Table 1 weighing 210 g on 2026-12-02.",
+    "date": "2026-12-02T00:00:00.010000+05:30",
+    "until": "2026-12-02T23:59:59.010000+05:30",
+    "place": null,
+    "label": "",
+    "doc_id": null,
+    "kind": "belief",
+    "supported_by": 1,
+    "sources": [
+     "R-123-decision-1"
+    ]
+   },
+   {
+    "text": "Return R-103 was packed on 2026-11-03 at Table 1 with a weight of 480 g.",
+    "date": "2026-11-03T00:00:00.010000+05:30",
+    "until": "2026-11-12T23:59:59.010000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 2,
@@ -4050,7 +4134,10 @@
    },
    {
     "text": "Return R-107 was packed on 2026-11-08 at Table 1 with a weight of 481 g.",
-    "date": "2026-11-07T18:30:00.010000+00:00",
+    "date": "2026-11-08T00:00:00.010000+05:30",
+    "until": "2026-11-08T23:59:59.010000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4059,29 +4146,11 @@
     ]
    },
    {
-    "text": "Return R-120 was packed on 2026-11-30 at Table 1 with a weight of 479 g.",
-    "date": "2026-11-29T18:30:00.010000+00:00",
-    "doc_id": null,
-    "kind": "belief",
-    "supported_by": 2,
-    "sources": [
-     "R-120-decision-1",
-     "R-120-outcome"
-    ]
-   },
-   {
-    "text": "Return R-123 was packed at Table 1 weighing 210 g on 2026-12-02.",
-    "date": "2026-12-01T18:30:00.010000+00:00",
-    "doc_id": null,
-    "kind": "belief",
-    "supported_by": 1,
-    "sources": [
-     "R-123-decision-1"
-    ]
-   },
-   {
     "text": "Return R-116 was packed on 2026-11-29 at Table 1 with weight 481 g.",
-    "date": "2026-11-28T18:30:00.010000+00:00",
+    "date": "2026-11-29T00:00:00.010000+05:30",
+    "until": "2026-11-29T23:59:59.010000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4091,7 +4160,10 @@
    },
    {
     "text": "Return R-101 was processed at Table 1, Van 6, Hub 7; packed on 2026-11-01 and arrived at the hub on 2026-11-10.",
-    "date": "2026-10-31T18:30:00.010000+00:00",
+    "date": "2026-11-01T00:00:00.010000+05:30",
+    "until": "2026-11-10T23:59:59.010000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4103,7 +4175,10 @@
   "Table 2": [
    {
     "text": "Table 2 naye log charger daalna bhool rahe the from 2026-11-12 to 2026-11-19; all old Table 2 charger complaints were closed and chargers sent to customers on 2026-11-28.",
-    "date": "2026-11-11T18:30:00+00:00",
+    "date": "2026-11-12T00:00:00+05:30",
+    "until": "2026-11-28T00:00:00+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 2,
@@ -4114,7 +4189,10 @@
    },
    {
     "text": "Return R-111 (Veltro A14 5G phone) was determined to be genuine, with the cause identified as a warehouse error; packed weight analysis confirmed the charger was omitted at Table 2.",
-    "date": "2026-11-28T11:27:00+00:00",
+    "date": "2026-11-28T16:57:00+05:30",
+    "until": "2026-11-28T16:57:00+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4124,7 +4202,10 @@
    },
    {
     "text": "All old Table 2 charger complaints were closed and chargers were sent to customers on 2026-11-28.",
-    "date": "2026-11-27T18:30:00+00:00",
+    "date": "2026-11-28T00:00:00+05:30",
+    "until": "2026-11-28T00:00:00+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4134,7 +4215,10 @@
    },
    {
     "text": "The returns desk decided the claim for R-114 is genuine and attributed the cause to the warehouse based on the pattern of Table 2 boxes.",
-    "date": "2026-11-26T18:30:00.050000+00:00",
+    "date": "2026-11-27T00:00:00.050000+05:30",
+    "until": "2026-11-27T23:59:59.050000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4144,7 +4228,10 @@
    },
    {
     "text": "Return R-117 (Veltro Buds Pro earbuds) was verified as genuine with no defect found on 2026-12-09 at Hub 3, Table 2, Van 4.",
-    "date": "2026-12-08T18:30:00+00:00",
+    "date": "2026-12-09T00:00:00+05:30",
+    "until": "2026-12-09T23:59:59+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4153,20 +4240,26 @@
     ]
    },
    {
-    "text": "Return R-122 was processed at Table 2 and Van 8.",
-    "date": "2026-12-13T18:30:00+00:00",
+    "text": "The returns desk decided the return is genuine and caused by warehouse error because packed weight was 83 g light.",
+    "date": "2026-11-26T00:00:00.050000+05:30",
+    "until": "2026-11-26T23:59:59.050000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
     "sources": [
-     "R-122-outcome"
+     "R-113-decision-1"
     ]
    }
   ],
   "Table 3": [
    {
     "text": "Ribbon on Table 3 label printer was changed on 2026-12-07.",
-    "date": "2026-12-06T18:30:00.010000+00:00",
+    "date": "2026-12-07T00:00:00.010000+05:30",
+    "until": "2026-12-07T00:00:00.010000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4176,7 +4269,10 @@
    },
    {
     "text": "Label printer on Table 3 was printing faintly on 2026-12-06.",
-    "date": "2026-12-06T18:30:00+00:00",
+    "date": "2026-12-07T00:00:00+05:30",
+    "until": "2026-12-07T00:00:00+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4186,7 +4282,10 @@
    },
    {
     "text": "The product weighed 619 g at Hub 3 on 8 Dec 2026, 2 g lighter than packed; seal number remained consistent.",
-    "date": "2026-12-07T18:30:00.030000+00:00",
+    "date": "2026-12-08T00:00:00.030000+05:30",
+    "until": "2026-12-08T23:59:59.030000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4196,7 +4295,10 @@
    },
    {
     "text": "Seal number was different at pickup compared to Hub 3.",
-    "date": "2026-11-10T18:30:00.040000+00:00",
+    "date": "2026-11-11T00:00:00.040000+05:30",
+    "until": "2026-11-11T23:59:59.040000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4206,7 +4308,10 @@
    },
    {
     "text": "Return R-131 was packed on 2026-12-05 at Table 3 with a weight of 481 g.",
-    "date": "2026-12-04T18:30:00.010000+00:00",
+    "date": "2026-12-05T00:00:00.010000+05:30",
+    "until": "2026-12-05T23:59:59.010000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4216,7 +4321,10 @@
    },
    {
     "text": "Return R-126 was packed on 2026-12-03 at Table 3 with a weight of 480 g.",
-    "date": "2026-12-02T18:30:00.010000+00:00",
+    "date": "2026-12-03T00:00:00.010000+05:30",
+    "until": "2026-12-03T23:59:59.010000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 3,
@@ -4229,7 +4337,10 @@
   "Van 12": [
    {
     "text": "Third box from Van 12 arrived with a changed seal.",
-    "date": "2026-11-14T18:30:00+00:00",
+    "date": "2026-11-15T00:00:00+05:30",
+    "until": "2026-11-15T00:00:00+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4239,7 +4350,10 @@
    },
    {
     "text": "Product was picked up on 2026-11-25 by Van 12; driver noted seal intact and customer claim of missing charger.",
-    "date": "2026-11-24T18:30:00.020000+00:00",
+    "date": "2026-11-25T00:00:00.020000+05:30",
+    "until": "2026-11-25T23:59:59.020000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4248,8 +4362,11 @@
     ]
    },
    {
-    "text": "Warehouse check on 2026-11-15 confirmed the phone serial matches, but the charger is missing and the seal sticker does not match the pickup seal.",
-    "date": "2026-11-14T18:30:00.050000+00:00",
+    "text": "Returns desk decided on 2026-11-15 that the return is genuine and attributed the cause to the courier, citing the seal change and similar past cases with Van 12.",
+    "date": "2026-11-15T00:00:00.060000+05:30",
+    "until": "2026-11-15T23:59:59.060000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4258,8 +4375,11 @@
     ]
    },
    {
-    "text": "Returns desk decided on 2026-11-15 that the return is genuine and attributed the cause to the courier, citing the seal change and similar past cases with Van 12.",
-    "date": "2026-11-14T18:30:00.060000+00:00",
+    "text": "Warehouse check on 2026-11-15 confirmed the phone serial matches, but the charger is missing and the seal sticker does not match the pickup seal.",
+    "date": "2026-11-15T00:00:00.050000+05:30",
+    "until": "2026-11-15T23:59:59.050000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4269,7 +4389,10 @@
    },
    {
     "text": "Return R-105 was picked up on 2026-11-14 by Van 12; driver noted phone, charger, and cable were checked and sealed.",
-    "date": "2026-11-13T18:30:00.020000+00:00",
+    "date": "2026-11-14T00:00:00.020000+05:30",
+    "until": "2026-11-14T23:59:59.020000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4278,30 +4401,26 @@
     ]
    },
    {
-    "text": "Warehouse inspection on 2026-11-07 confirmed the phone serial matches, but the charger and cable are missing and the side tape appears newer.",
-    "date": "2026-11-06T18:30:00.050000+00:00",
+    "text": "Warehouse check on 2026-11-26 confirmed phone present, serial number matches, but charger is missing.",
+    "date": "2026-11-26T00:00:00.040000+05:30",
+    "until": "2026-11-26T23:59:59.040000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
     "sources": [
-     "R-098-decision-1"
+     "R-113-decision-1"
     ]
    }
   ],
   "Van 4": [
    {
-    "text": "Return R-123 was picked up by Van 4 on 2026-12-11; customer claimed it was never worn.",
-    "date": "2026-12-10T18:30:00.020000+00:00",
-    "doc_id": null,
-    "kind": "belief",
-    "supported_by": 1,
-    "sources": [
-     "R-123-decision-1"
-    ]
-   },
-   {
     "text": "Return R-117 was picked up by Van 4 on 2026-12-05; driver noted it was sealed.",
-    "date": "2026-12-04T18:30:00.020000+00:00",
+    "date": "2026-12-05T00:00:00.020000+05:30",
+    "until": "2026-12-05T00:00:00.020000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4311,7 +4430,10 @@
    },
    {
     "text": "Return R-100 was picked up on 9 Nov 2026 by Van 4; driver noted customer claimed it was used once.",
-    "date": "2026-11-08T18:30:00.020000+00:00",
+    "date": "2026-11-09T00:00:00.020000+05:30",
+    "until": "2026-11-09T23:59:59.020000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4320,8 +4442,24 @@
     ]
    },
    {
+    "text": "Return R-123 was picked up by Van 4 on 2026-12-11; customer claimed it was never worn.",
+    "date": "2026-12-11T00:00:00.020000+05:30",
+    "until": "2026-12-11T23:59:59.020000+05:30",
+    "place": null,
+    "label": "",
+    "doc_id": null,
+    "kind": "belief",
+    "supported_by": 1,
+    "sources": [
+     "R-123-decision-1"
+    ]
+   },
+   {
     "text": "Return R-128 was picked up by Van 4 on 2026-12-13 and noted as sealed.",
-    "date": "2026-12-12T18:30:00.020000+00:00",
+    "date": "2026-12-13T00:00:00.020000+05:30",
+    "until": "2026-12-13T23:59:59.020000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4331,7 +4469,10 @@
    },
    {
     "text": "Final result for return R-107 (Veltro A14 5G phone) is unclear due to unknown cause, as the location of the lost charger could not be proven. (2026-11-21 11:13: The return was picked up by Van 4 on 2026-11-20 and weighed 480 g at Hub 3, which is 2 g heavier than the packed weight.)",
-    "date": "2026-11-19T18:30:00.020000+00:00",
+    "date": "2026-11-20T00:00:00.020000+05:30",
+    "until": "2026-11-25T23:59:59+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 2,
@@ -4341,13 +4482,16 @@
     ]
    },
    {
-    "text": "Returns desk decided R-128 is genuine with no cause, based on the unused status and weight match.",
-    "date": "2026-12-13T18:30:00.060000+00:00",
+    "text": "Return R-107 was picked up by Van 4 on 2026-11-17 during heavy rain.",
+    "date": "2026-11-17T00:00:00.020000+05:30",
+    "until": "2026-11-17T23:59:59.020000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
     "sources": [
-     "R-128-decision-1"
+     "R-107-decision-1"
     ]
    }
   ],
@@ -4355,7 +4499,10 @@
   "Van 6": [
    {
     "text": "Return R-097 was picked up by Van 6 on 2026-11-05 and noted as unopened by the driver.",
-    "date": "2026-11-04T18:30:00.020000+00:00",
+    "date": "2026-11-05T00:00:00.020000+05:30",
+    "until": "2026-11-05T23:59:59.020000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4365,7 +4512,10 @@
    },
    {
     "text": "Return R-103 was picked up by Van 6 on 2026-11-12; the driver noted the box was sealed and normal.",
-    "date": "2026-11-11T18:30:00.020000+00:00",
+    "date": "2026-11-12T00:00:00.020000+05:30",
+    "until": "2026-11-12T23:59:59.020000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4375,7 +4525,10 @@
    },
    {
     "text": "Return R-116 was picked up on 2026-12-01 by Van 6 and noted as sealed.",
-    "date": "2026-11-30T18:30:00.020000+00:00",
+    "date": "2026-12-01T00:00:00.020000+05:30",
+    "until": "2026-12-01T23:59:59.020000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4384,40 +4537,52 @@
     ]
    },
    {
-    "text": "Warehouse inspection on 2026-11-13 confirmed R-103 is a display dummy with a metal plate inside and no serial number.",
-    "date": "2026-11-12T18:30:00.050000+00:00",
+    "text": "A product was picked up by Van 6 on 2026-11-16; the driver noted it was sealed.",
+    "date": "2026-11-16T00:00:00.020000+05:30",
+    "until": "2026-11-16T23:59:59.020000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
     "sources": [
-     "R-103-decision-1"
+     "R-106-decision-1"
+    ]
+   },
+   {
+    "text": "Return R-101 was picked up by Van 6 on 2026-11-10; driver noted it was not opened.",
+    "date": "2026-11-10T00:00:00.020000+05:30",
+    "until": "2026-11-10T23:59:59.020000+05:30",
+    "place": null,
+    "label": "",
+    "doc_id": null,
+    "kind": "belief",
+    "supported_by": 1,
+    "sources": [
+     "R-101-decision-1"
     ]
    },
    {
     "text": "Return R-124 was picked up on 2026-12-11 by Van 6; the driver noted the box was sealed.",
-    "date": "2026-12-10T18:30:00.020000+00:00",
+    "date": "2026-12-11T00:00:00.020000+05:30",
+    "until": "2026-12-11T23:59:59.020000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
     "sources": [
      "R-124-decision-1"
     ]
-   },
-   {
-    "text": "The serial number received for R-103 is different from the one shipped.",
-    "date": "2026-11-11T18:30:00.040000+00:00",
-    "doc_id": null,
-    "kind": "belief",
-    "supported_by": 1,
-    "sources": [
-     "R-103-decision-1"
-    ]
    }
   ],
   "Van 8": [
    {
     "text": "Return R-110 was picked up by Van 8 on 21 Nov 2026; customer reported missing charger.",
-    "date": "2026-11-20T18:30:00.020000+00:00",
+    "date": "2026-11-21T00:00:00.020000+05:30",
+    "until": "2026-11-21T23:59:59.020000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4427,7 +4592,10 @@
    },
    {
     "text": "Return R-129 was picked up on 2026-12-13 by Van 8 and noted as sealed.",
-    "date": "2026-12-12T18:30:00.020000+00:00",
+    "date": "2026-12-13T00:00:00.020000+05:30",
+    "until": "2026-12-13T23:59:59.020000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4436,18 +4604,11 @@
     ]
    },
    {
-    "text": "Return R-127 was picked up on 2026-12-12 by Van 8 and noted as sealed.",
-    "date": "2026-12-11T18:30:00.020000+00:00",
-    "doc_id": null,
-    "kind": "belief",
-    "supported_by": 1,
-    "sources": [
-     "R-127-decision-1"
-    ]
-   },
-   {
     "text": "Return R-125 was picked up on 2026-12-11 by Van 8 and noted as unopened by the driver.",
-    "date": "2026-12-10T18:30:00.020000+00:00",
+    "date": "2026-12-11T00:00:00.020000+05:30",
+    "until": "2026-12-11T23:59:59.020000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4456,8 +4617,24 @@
     ]
    },
    {
+    "text": "Return R-127 was picked up on 2026-12-12 by Van 8 and noted as sealed.",
+    "date": "2026-12-12T00:00:00.020000+05:30",
+    "until": "2026-12-12T23:59:59.020000+05:30",
+    "place": null,
+    "label": "",
+    "doc_id": null,
+    "kind": "belief",
+    "supported_by": 1,
+    "sources": [
+     "R-127-decision-1"
+    ]
+   },
+   {
     "text": "Return R-131 was picked up by Van 8 on 2026-12-14 and noted as sealed.",
-    "date": "2026-12-13T18:30:00.020000+00:00",
+    "date": "2026-12-14T00:00:00.020000+05:30",
+    "until": "2026-12-14T23:59:59.020000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
@@ -4466,13 +4643,16 @@
     ]
    },
    {
-    "text": "Return R-133 was picked up by Van 8 on 2026-12-15, noted as sealed by the driver.",
-    "date": "2026-12-14T18:30:00.020000+00:00",
+    "text": "Return R-120 was picked up by Van 8 on 2026-12-09 and noted as sealed.",
+    "date": "2026-12-09T00:00:00.020000+05:30",
+    "until": "2026-12-09T23:59:59.020000+05:30",
+    "place": null,
+    "label": "",
     "doc_id": null,
     "kind": "belief",
     "supported_by": 1,
     "sources": [
-     "R-133-decision-1"
+     "R-120-decision-1"
     ]
    }
   ]
@@ -4520,16 +4700,29 @@
     "current": {
      "status": "genuine",
      "cause": "scale_error",
-     "why": "The hub scale was known to read about 200 g low on 8 Dec 2026, matching the 202 g discrepancy. The seal was unchanged, indicating no opening after pickup.",
+     "why": "Hub 7’s scale was known to read about 200 g low, so the 279 g hub weight is inaccurate.",
      "evidence_used": [
       "packed_weight:Table 1",
-      "hub_weight:Hub 7",
-      "seal"
+      "hub_weight:Hub 7"
      ],
      "proof": [
       {
-       "text": "Old weighing scale in Hub 7 read 200 g low, confirmed by 1 kg test weight showing 800 g. | When: 2026-12-03 to 2026-12-16 | Where: Hub 7",
-       "date": "2026-12-02T18:30:00.010000+00:00",
+       "text": "A 1 kg test weight showed 800 g on the old Hub 7 weighing scale. | When: 2026-12-03 to 2026-12-16 | Where: Hub 7 | Verification of scale inaccuracy",
+       "date": "2026-12-03T00:00:00.020000+05:30",
+       "until": "2026-12-16T23:59:59.020000+05:30",
+       "place": "Hub 7",
+       "label": "staff note; 3 Dec 2026 to 16 Dec 2026; this parcel was at Hub 7 on 8 Dec 2026, inside those dates",
+       "doc_id": "L-01",
+       "kind": "fact",
+       "supported_by": null,
+       "sources": []
+      },
+      {
+       "text": "The old weighing scale in Hub 7 was reading 200 g low. | When: 2026-12-03 to 2026-12-16 | Where: Hub 7",
+       "date": "2026-12-03T00:00:00+05:30",
+       "until": "2026-12-16T00:00:00+05:30",
+       "place": "Hub 7",
+       "label": "staff note; 3 Dec 2026 to 16 Dec 2026; this parcel was at Hub 7 on 8 Dec 2026, inside those dates",
        "doc_id": "L-01",
        "kind": "fact",
        "supported_by": null,
@@ -4539,7 +4732,7 @@
      "model": "openai/gpt-oss-120b",
      "case_id": "R-118",
      "number": 2,
-     "at": "2026-12-17T09:12:00+05:30",
+     "at": "2026-12-17T12:11:06+05:30",
      "by": "ReturnWitness",
      "note_id": "L-01",
      "review": "waiting"
@@ -4564,16 +4757,29 @@
      {
       "status": "genuine",
       "cause": "scale_error",
-      "why": "The hub scale was known to read about 200 g low on 8 Dec 2026, matching the 202 g discrepancy. The seal was unchanged, indicating no opening after pickup.",
+      "why": "Hub 7’s scale was known to read about 200 g low, so the 279 g hub weight is inaccurate.",
       "evidence_used": [
        "packed_weight:Table 1",
-       "hub_weight:Hub 7",
-       "seal"
+       "hub_weight:Hub 7"
       ],
       "proof": [
        {
-        "text": "Old weighing scale in Hub 7 read 200 g low, confirmed by 1 kg test weight showing 800 g. | When: 2026-12-03 to 2026-12-16 | Where: Hub 7",
-        "date": "2026-12-02T18:30:00.010000+00:00",
+        "text": "A 1 kg test weight showed 800 g on the old Hub 7 weighing scale. | When: 2026-12-03 to 2026-12-16 | Where: Hub 7 | Verification of scale inaccuracy",
+        "date": "2026-12-03T00:00:00.020000+05:30",
+        "until": "2026-12-16T23:59:59.020000+05:30",
+        "place": "Hub 7",
+        "label": "staff note; 3 Dec 2026 to 16 Dec 2026; this parcel was at Hub 7 on 8 Dec 2026, inside those dates",
+        "doc_id": "L-01",
+        "kind": "fact",
+        "supported_by": null,
+        "sources": []
+       },
+       {
+        "text": "The old weighing scale in Hub 7 was reading 200 g low. | When: 2026-12-03 to 2026-12-16 | Where: Hub 7",
+        "date": "2026-12-03T00:00:00+05:30",
+        "until": "2026-12-16T00:00:00+05:30",
+        "place": "Hub 7",
+        "label": "staff note; 3 Dec 2026 to 16 Dec 2026; this parcel was at Hub 7 on 8 Dec 2026, inside those dates",
         "doc_id": "L-01",
         "kind": "fact",
         "supported_by": null,
@@ -4583,7 +4789,7 @@
       "model": "openai/gpt-oss-120b",
       "case_id": "R-118",
       "number": 2,
-      "at": "2026-12-17T09:12:00+05:30",
+      "at": "2026-12-17T12:11:06+05:30",
       "by": "ReturnWitness",
       "note_id": "L-01",
       "review": "waiting"
@@ -4601,7 +4807,7 @@
      "case_id": "R-118",
      "state": "done",
      "detail": "16 memories about Table 1, Van 6 and Hub 7",
-     "ms": 2201
+     "ms": 1987
     },
     {
      "id": 5,
@@ -4609,8 +4815,8 @@
      "who": "Groq",
      "case_id": "R-118",
      "state": "done",
-     "detail": "Genuine, using 1 remembered fact",
-     "ms": 3223
+     "detail": "Genuine, using 2 remembered facts",
+     "ms": 1572
     },
     {
      "id": 6,
@@ -4619,7 +4825,7 @@
      "case_id": "R-118",
      "state": "done",
      "detail": "New decision saved. The old one is kept.",
-     "ms": 4517
+     "ms": 5483
     }
    ]
   },
@@ -4665,7 +4871,7 @@
     "current": {
      "status": "genuine",
      "cause": "scale_error",
-     "why": "Hub scale was known to read ~200 g low, matching the 199 g loss; seal and serial are unchanged, so no tampering.",
+     "why": "Hub 7 scale was known to read about 200 g low, matching the 199 g loss. Seal and serial were unchanged, so the customer did nothing wrong.",
      "evidence_used": [
       "packed_weight:Table 3",
       "hub_weight:Hub 7",
@@ -4674,18 +4880,23 @@
      ],
      "proof": [
       {
-       "text": "Old weighing scale in Hub 7 read 200 g low, confirmed by 1 kg test weight showing 800 g. | When: 2026-12-03 to 2026-12-16 | Where: Hub 7",
-       "date": "2026-12-02T18:30:00.010000+00:00",
-       "doc_id": "L-01",
-       "kind": "fact",
-       "supported_by": null,
-       "sources": []
+       "text": "The old weighing scale in Hub 7 was reading 200 g low from 2026-12-03 to 2026-12-16.",
+       "date": "2026-12-03T00:00:00+05:30",
+       "until": "2026-12-16T00:00:00+05:30",
+       "place": "Hub 7",
+       "label": "learned belief; staff note; 3 Dec 2026 to 16 Dec 2026; this parcel was at Hub 7 on 10 Dec 2026, inside those dates",
+       "doc_id": null,
+       "kind": "belief",
+       "supported_by": 1,
+       "sources": [
+        "L-01"
+       ]
       }
      ],
      "model": "openai/gpt-oss-120b",
      "case_id": "R-121",
      "number": 2,
-     "at": "2026-12-17T09:12:00+05:30",
+     "at": "2026-12-17T12:11:16+05:30",
      "by": "ReturnWitness",
      "note_id": "L-01",
      "review": "waiting"
@@ -4710,7 +4921,7 @@
      {
       "status": "genuine",
       "cause": "scale_error",
-      "why": "Hub scale was known to read ~200 g low, matching the 199 g loss; seal and serial are unchanged, so no tampering.",
+      "why": "Hub 7 scale was known to read about 200 g low, matching the 199 g loss. Seal and serial were unchanged, so the customer did nothing wrong.",
       "evidence_used": [
        "packed_weight:Table 3",
        "hub_weight:Hub 7",
@@ -4719,18 +4930,23 @@
       ],
       "proof": [
        {
-        "text": "Old weighing scale in Hub 7 read 200 g low, confirmed by 1 kg test weight showing 800 g. | When: 2026-12-03 to 2026-12-16 | Where: Hub 7",
-        "date": "2026-12-02T18:30:00.010000+00:00",
-        "doc_id": "L-01",
-        "kind": "fact",
-        "supported_by": null,
-        "sources": []
+        "text": "The old weighing scale in Hub 7 was reading 200 g low from 2026-12-03 to 2026-12-16.",
+        "date": "2026-12-03T00:00:00+05:30",
+        "until": "2026-12-16T00:00:00+05:30",
+        "place": "Hub 7",
+        "label": "learned belief; staff note; 3 Dec 2026 to 16 Dec 2026; this parcel was at Hub 7 on 10 Dec 2026, inside those dates",
+        "doc_id": null,
+        "kind": "belief",
+        "supported_by": 1,
+        "sources": [
+         "L-01"
+        ]
        }
       ],
       "model": "openai/gpt-oss-120b",
       "case_id": "R-121",
       "number": 2,
-      "at": "2026-12-17T09:12:00+05:30",
+      "at": "2026-12-17T12:11:16+05:30",
       "by": "ReturnWitness",
       "note_id": "L-01",
       "review": "waiting"
@@ -4748,7 +4964,7 @@
      "case_id": "R-121",
      "state": "done",
      "detail": "16 memories about Table 3, Van 6 and Hub 7",
-     "ms": 2378
+     "ms": 2091
     },
     {
      "id": 8,
@@ -4757,7 +4973,7 @@
      "case_id": "R-121",
      "state": "done",
      "detail": "Genuine, using 1 remembered fact",
-     "ms": 3228
+     "ms": 2455
     },
     {
      "id": 9,
@@ -4766,7 +4982,7 @@
      "case_id": "R-121",
      "state": "done",
      "detail": "New decision saved. The old one is kept.",
-     "ms": 5210
+     "ms": 6258
     }
    ]
   },
@@ -4812,18 +5028,34 @@
     "current": {
      "status": "suspicious",
      "cause": "customer",
-     "why": "Serial number differs from what was shipped, indicating the phone was swapped before pickup. The seal was unchanged, so the swap must have been done by the customer.",
+     "why": "Serial number differs from the one shipped while the seal remained unchanged, indicating the phone was swapped before the courier sealed the return. Hub weight discrepancy is explained by the known 200 g low reading of Hub 7’s scale at that time.",
      "evidence_used": [
-      "serial",
-      "seal",
       "packed_weight:Table 1",
       "hub_weight:Hub 7",
+      "seal",
+      "serial",
       "inspection"
      ],
      "proof": [
       {
-       "text": "Old weighing scale in Hub 7 read 200 g low, confirmed by 1 kg test weight showing 800 g. | When: 2026-12-03 to 2026-12-16 | Where: Hub 7",
-       "date": "2026-12-02T18:30:00.010000+00:00",
+       "text": "The old weighing scale in Hub 7 was reading 200 g low from 2026-12-03 to 2026-12-16.",
+       "date": "2026-12-03T00:00:00+05:30",
+       "until": "2026-12-16T00:00:00+05:30",
+       "place": "Hub 7",
+       "label": "learned belief; staff note; 3 Dec 2026 to 16 Dec 2026; this parcel was at Hub 7 on 11 Dec 2026, inside those dates",
+       "doc_id": null,
+       "kind": "belief",
+       "supported_by": 1,
+       "sources": [
+        "L-01"
+       ]
+      },
+      {
+       "text": "A 1 kg test weight showed 800 g on the old Hub 7 weighing scale. | When: 2026-12-03 to 2026-12-16 | Where: Hub 7 | Verification of scale inaccuracy",
+       "date": "2026-12-03T00:00:00.020000+05:30",
+       "until": "2026-12-16T23:59:59.020000+05:30",
+       "place": "Hub 7",
+       "label": "staff note; 3 Dec 2026 to 16 Dec 2026; this parcel was at Hub 7 on 11 Dec 2026, inside those dates",
        "doc_id": "L-01",
        "kind": "fact",
        "supported_by": null,
@@ -4833,7 +5065,7 @@
      "model": "openai/gpt-oss-120b",
      "case_id": "R-124",
      "number": 2,
-     "at": "2026-12-17T09:12:00+05:30",
+     "at": "2026-12-17T12:11:28+05:30",
      "by": "ReturnWitness",
      "note_id": "L-01",
      "review": "waiting"
@@ -4859,18 +5091,34 @@
      {
       "status": "suspicious",
       "cause": "customer",
-      "why": "Serial number differs from what was shipped, indicating the phone was swapped before pickup. The seal was unchanged, so the swap must have been done by the customer.",
+      "why": "Serial number differs from the one shipped while the seal remained unchanged, indicating the phone was swapped before the courier sealed the return. Hub weight discrepancy is explained by the known 200 g low reading of Hub 7’s scale at that time.",
       "evidence_used": [
-       "serial",
-       "seal",
        "packed_weight:Table 1",
        "hub_weight:Hub 7",
+       "seal",
+       "serial",
        "inspection"
       ],
       "proof": [
        {
-        "text": "Old weighing scale in Hub 7 read 200 g low, confirmed by 1 kg test weight showing 800 g. | When: 2026-12-03 to 2026-12-16 | Where: Hub 7",
-        "date": "2026-12-02T18:30:00.010000+00:00",
+        "text": "The old weighing scale in Hub 7 was reading 200 g low from 2026-12-03 to 2026-12-16.",
+        "date": "2026-12-03T00:00:00+05:30",
+        "until": "2026-12-16T00:00:00+05:30",
+        "place": "Hub 7",
+        "label": "learned belief; staff note; 3 Dec 2026 to 16 Dec 2026; this parcel was at Hub 7 on 11 Dec 2026, inside those dates",
+        "doc_id": null,
+        "kind": "belief",
+        "supported_by": 1,
+        "sources": [
+         "L-01"
+        ]
+       },
+       {
+        "text": "A 1 kg test weight showed 800 g on the old Hub 7 weighing scale. | When: 2026-12-03 to 2026-12-16 | Where: Hub 7 | Verification of scale inaccuracy",
+        "date": "2026-12-03T00:00:00.020000+05:30",
+        "until": "2026-12-16T23:59:59.020000+05:30",
+        "place": "Hub 7",
+        "label": "staff note; 3 Dec 2026 to 16 Dec 2026; this parcel was at Hub 7 on 11 Dec 2026, inside those dates",
         "doc_id": "L-01",
         "kind": "fact",
         "supported_by": null,
@@ -4880,7 +5128,7 @@
       "model": "openai/gpt-oss-120b",
       "case_id": "R-124",
       "number": 2,
-      "at": "2026-12-17T09:12:00+05:30",
+      "at": "2026-12-17T12:11:28+05:30",
       "by": "ReturnWitness",
       "note_id": "L-01",
       "review": "waiting"
@@ -4898,7 +5146,7 @@
      "case_id": "R-124",
      "state": "done",
      "detail": "16 memories about Table 1, Van 6 and Hub 7",
-     "ms": 1937
+     "ms": 1885
     },
     {
      "id": 11,
@@ -4906,8 +5154,8 @@
      "who": "Groq",
      "case_id": "R-124",
      "state": "done",
-     "detail": "Suspicious, using 1 remembered fact",
-     "ms": 3304
+     "detail": "Suspicious, using 2 remembered facts",
+     "ms": 3383
     },
     {
      "id": 12,
@@ -4916,7 +5164,7 @@
      "case_id": "R-124",
      "state": "done",
      "detail": "New decision saved. The old one is kept.",
-     "ms": 5630
+     "ms": 3982
     }
    ]
   }
@@ -4926,48 +5174,49 @@
    "verdict": {
     "status": "suspicious",
     "cause": "customer",
-    "why": "Hub weight 279 g is 202 g lighter than packed weight, and the seal was unchanged, indicating items were missing before pickup. The customer likely did not include the accessories when sealing the box.",
+    "why": "The hub weight is 202 g lighter than the packed weight while the seal stayed the same, indicating items were removed before sealing; the warehouse check confirms only the phone was present.",
     "evidence_used": [
      "packed_weight:Table 1",
      "hub_weight:Hub 7",
      "seal",
-     "serial"
+     "serial",
+     "inspection"
     ],
     "proof": [],
     "model": "openai/gpt-oss-120b"
    },
-   "ms": 1570
+   "ms": 1395
   },
   "R-121": {
    "verdict": {
-    "status": "genuine",
-    "cause": "courier",
-    "why": "Weight dropped 199 g between packing and hub while seal stayed unchanged, indicating items were removed before sealing, i.e., by the courier.",
+    "status": "suspicious",
+    "cause": "customer",
+    "why": "Weight dropped 199 g after packing while the seal stayed the same, indicating something was removed before pickup. The serial matches, so the missing item was likely taken by the customer.",
     "evidence_used": [
      "packed_weight:Table 3",
      "hub_weight:Hub 7",
-     "seal",
-     "serial"
+     "seal"
     ],
     "proof": [],
     "model": "openai/gpt-oss-120b"
    },
-   "ms": 1959
+   "ms": 1079
   },
   "R-124": {
    "verdict": {
     "status": "genuine",
     "cause": "warehouse",
-    "why": "The phone’s serial differs from what was shipped, indicating a warehouse mix‑up; the weight drop is explained by a hub scale error.",
+    "why": "Serial number differs from the one shipped, showing the wrong phone was packed. The seal stayed the same, so the customer did not open or alter the package.",
     "evidence_used": [
      "serial",
+     "seal",
      "packed_weight:Table 1",
-     "hub_weight:Hub 7"
+     "inspection"
     ],
     "proof": [],
     "model": "openai/gpt-oss-120b"
    },
-   "ms": 3044
+   "ms": 4252
   }
  },
  "note": {
@@ -5000,7 +5249,7 @@
     "case_id": null,
     "state": "done",
     "detail": "Hub 7, 3 Dec to 16 Dec",
-    "ms": 1532
+    "ms": 1464
    },
    {
     "id": 2,
@@ -5009,7 +5258,7 @@
     "case_id": null,
     "state": "done",
     "detail": "Filed under Hub 7",
-    "ms": 4397
+    "ms": 3054
    },
    {
     "id": 3,
@@ -5018,7 +5267,7 @@
     "case_id": null,
     "state": "done",
     "detail": "3 of 8 open decisions relied on it",
-    "ms": 1064
+    "ms": 932
    }
   ],
   "state": {
@@ -8465,7 +8714,7 @@
       "warehouse": {
        "at": "2026-12-13T14:48:00+05:30",
        "serial_shipped": "VA14-491176",
-       "serial_received": "VA14-491176",
+       "serial_received": "VA14-338206",
        "inspection_note": "Serial is different from the one we shipped. Corner is dented."
       }
      },

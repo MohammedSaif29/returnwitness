@@ -43,6 +43,10 @@ came 26th in the results and never reached the agent.
 The second run taught us the last two rules. We had told the model to check the dates itself. It still blamed a packing
 problem that had ended two weeks before the parcel was packed. Dates are arithmetic, so code does it now.
 
+The fair test on fresh returns taught us two more things. A problem that covers the parcel's own day now always goes to
+the top of the list, because routine notes had pushed the scale note off the end. And we read the dates from both places
+Hindsight writes them. About one save in four left the date fields empty and had the dates only in the text.
+
 ## How it corrects itself
 
 1. The note is saved to Hindsight.
